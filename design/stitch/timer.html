@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Momentum - Pomodoro Zamanlayıcı</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .timer-ring {
+            transition: stroke-dashoffset 1s linear;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .glass-card {
+            background: rgba(255, 257, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#cfbcff",
+                        "primary": "#4f378a",
+                        "surface-container-high": "#ece6ee",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "on-surface-variant": "#494551",
+                        "surface-dim": "#ded8e0",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#cfbcff",
+                        "primary-container": "#6750a4",
+                        "secondary": "#63597c",
+                        "surface-variant": "#e6e0e9",
+                        "on-surface": "#1d1b20",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "tertiary-container": "#c9a74d",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#e0d2ff",
+                        "surface": "#fdf7ff",
+                        "on-secondary-container": "#645a7d",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1d1b20",
+                        "surface-container": "#f2ecf4",
+                        "background": "#fdf7ff",
+                        "surface-tint": "#6750a4",
+                        "surface-container-low": "#f8f2fa",
+                        "on-primary-fixed": "#22005d",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "tertiary-fixed": "#ffdf93",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f5eff7",
+                        "primary-fixed": "#e9ddff",
+                        "on-tertiary-fixed": "#241a00",
+                        "surface-bright": "#fdf7ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e6e0e9",
+                        "on-secondary-fixed": "#1f1635",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#e1d4fd",
+                        "tertiary": "#765b00",
+                        "on-tertiary-container": "#503d00",
+                        "secondary-fixed": "#e9ddff",
+                        "outline-variant": "#cbc4d2",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "outline": "#7a7582",
+                        "inverse-surface": "#322f35"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "md": "16px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "xxl": "64px",
+                        "sm": "8px",
+                        "unit": "8px",
+                        "container-max": "480px"
+                    },
+                    "fontFamily": {
+                        "display-timer-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-timer": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-timer-mobile": ["80px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-timer": ["120px", {"lineHeight": "120px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="w-full top-0 bg-surface z-50">
+<div class="flex items-center justify-between px-lg py-md w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-headline-md" data-icon="timer">timer</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Momentum</h1>
+</div>
+<button class="p-xs rounded-full hover:bg-surface-variant/50 transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max flex flex-col items-center px-lg pt-xl pb-xxl">
+<!-- Session Chips -->
+<div class="flex gap-sm mb-xxl">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+</div>
+<!-- Timer Section -->
+<div class="relative flex flex-col items-center justify-center w-full aspect-square max-w-[320px] mb-xxl">
+<!-- Progress Ring Background -->
+<svg class="absolute inset-0 w-full h-full" viewbox="0 0 100 100">
+<circle class="text-surface-container-high" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="2"></circle>
+<circle class="timer-ring text-primary transition-all duration-1000" cx="50" cy="50" fill="none" id="timer-progress" r="45" stroke="currentColor" stroke-dasharray="283" stroke-dashoffset="0" stroke-linecap="round" stroke-width="2"></circle>
+</svg>
+<!-- Countdown Text -->
+<div class="z-10 flex flex-col items-center">
+<span class="font-display-timer-mobile text-display-timer-mobile text-on-surface tabular-nums" id="timer-display">25:00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mt-xs">ODAK</span>
+</div>
+</div>
+<!-- Controls -->
+<div class="w-full flex flex-col gap-md items-center">
+<button class="w-full bg-primary text-on-primary py-md rounded-xl font-headline-md shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0px_8px_30px_rgba(0,0,0,0.08)] transition-all active:scale-95" id="start-btn">
+                Odağı Başlat
+            </button>
+<div class="flex gap-lg w-full">
+<button class="flex-1 bg-surface-container-low text-on-surface-variant py-md rounded-xl font-body-md border border-outline-variant hover:bg-surface-variant transition-colors flex items-center justify-center gap-sm" id="reset-btn">
+<span class="material-symbols-outlined text-[20px]" data-icon="refresh">refresh</span>
+                    Sıfırla
+                </button>
+<button class="flex-1 bg-surface-container-low text-on-surface-variant py-md rounded-xl font-body-md border border-outline-variant hover:bg-surface-variant transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="skip_next">skip_next</span>
+                    Atla
+                </button>
+</div>
+</div>
+<!-- Tasks Summary -->
+<section class="w-full mt-xxl">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">Sıradaki</h2>
+<div class="bg-surface-container-low rounded-xl p-md shadow-[0px_4px_20px_rgba(0,0,0,0.04)] flex items-center gap-md">
+<div class="bg-primary-container p-sm rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="format_list_bulleted">format_list_bulleted</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface font-semibold">Derin Çalışma Oturumu</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Kalan 3 odak periyodu</span>
+</div>
+<span class="material-symbols-outlined ml-auto text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-md pb-lg pt-sm bg-surface-container-low shadow-[0px_-4px_20px_rgba(0,0,0,0.04)] z-50">
+<!-- Active: Timer -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-lg py-xs transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="schedule" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<span class="font-label-sm text-[12px] mt-xs">Zamanlayıcı</span>
+</a>
+<!-- Inactive: Tasks -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-lg py-xs hover:bg-surface-variant/50 rounded-full transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+<span class="font-label-sm text-[12px] mt-xs">Görevler</span>
+</a>
+<!-- Inactive: Settings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-lg py-xs hover:bg-surface-variant/50 rounded-full transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-[12px] mt-xs">Ayarlar</span>
+</a>
+</nav>
+<script>
+        let timeLeft = 25 * 60;
+        let timerId = null;
+        const totalTime = 25 * 60;
+        
+        const display = document.getElementById('timer-display');
+        const startBtn = document.getElementById('start-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const progressRing = document.getElementById('timer-progress');
+        const ringCircumference = 2 * Math.PI * 45;
+
+        function updateDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            display.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const offset = ringCircumference - (timeLeft / totalTime) * ringCircumference;
+            progressRing.style.strokeDashoffset = offset;
+            progressRing.style.strokeDasharray = ringCircumference;
+        }
+
+        function toggleTimer() {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+                startBtn.textContent = 'Odağa Devam Et';
+                startBtn.classList.replace('bg-error', 'bg-primary');
+            } else {
+                startBtn.textContent = 'Duraklat';
+                startBtn.classList.replace('bg-primary', 'bg-error');
+                timerId = setInterval(() => {
+                    timeLeft--;
+                    updateDisplay();
+                    if (timeLeft <= 0) {
+                        clearInterval(timerId);
+                        timerId = null;
+                        alert('Oturum Tamamlandı!');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerId);
+            timerId = null;
+            timeLeft = totalTime;
+            startBtn.textContent = 'Odağı Başlat';
+            startBtn.classList.add('bg-primary');
+            startBtn.classList.remove('bg-error');
+            updateDisplay();
+        }
+
+        startBtn.addEventListener('click', toggleTimer);
+        resetBtn.addEventListener('click', resetTimer);
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body></html>

@@ -1,0 +1,75 @@
+{
+  "appName": "Momentum",
+  "nav": {
+    "timer": "Zamanlayıcı",
+    "tasks": "Görevler",
+    "settings": "Ayarlar"
+  },
+  "phase": {
+    "focus": "Odak",
+    "shortBreak": "Kısa Mola",
+    "longBreak": "Uzun Mola"
+  },
+  "timer": {
+    "start": "Odağı Başlat",
+    "startBreak": "Molayı Başlat",
+    "pause": "Duraklat",
+    "resumeFocus": "Odağa Devam Et",
+    "resumeBreak": "Molaya Devam Et",
+    "reset": "Sıfırla",
+    "skip": "Atla",
+    "next": "Sıradaki",
+    "deepWork": "Derin Çalışma Oturumu",
+    "periodsLeft": "Kalan {} odak periyodu",
+    "noTask": "Henüz görev yok",
+    "addFirstTask": "İlk görevini ekle",
+    "sessionComplete": "Oturum Tamamlandı!",
+    "breakComplete": "Mola Bitti!",
+    "timeToFocus": "Odaklanma zamanı"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "subtitle": "Odaklanma ortamınızı özelleştirin.",
+    "durations": "Zamanlayıcı Süreleri",
+    "appearance": "Görünüm",
+    "focus": "Odak",
+    "shortBreak": "Kısa Mola",
+    "longBreak": "Uzun Mola",
+    "minutes": "{} dk",
+    "longBreakInterval": "Uzun Mola Aralığı",
+    "sessions": "{} oturum",
+    "darkMode": "Koyu Mod",
+    "darkModeDesc": "Düşük ışıklı ortamlar için ayarla",
+    "accentColor": "RENK VURGUSU",
+    "language": "Dil",
+    "languageDesc": "Uygulama dilini seç",
+    "autoStart": "Otomatik Başlat",
+    "autoStartDesc": "Sonraki oturumu otomatik başlat",
+    "deepWorkMode": "Derin Çalışma Modu",
+    "deepWorkDesc": "Premium özellikler etkin."
+  },
+  "tasks": {
+    "title": "Bugünün Odağı",
+    "pomodoroProgress": "{} / {} Pomodoro",
+    "pomodoroCount": "{} / {} Pomodoro",
+    "estimated": "Tahmini {} Pomodoro",
+    "emptyTitle": "Henüz görev yok",
+    "emptyState": "Planlı adımlarla akışta kalın.",
+    "addTask": "Görev Ekle",
+    "newTask": "Yeni Görev",
+    "editTask": "Görevi Düzenle",
+    "taskName": "Görev adı",
+    "taskNameHint": "Ne üzerinde çalışacaksın?",
+    "estimatedPomodoros": "Tahmini Pomodoro",
+    "add": "Ekle",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "deleteConfirm": "Bu görev silinsin mi?"
+  },
+  "language": {
+    "tr": "Türkçe",
+    "en": "İngilizce",
+    "de": "Almanca"
+  }
+}

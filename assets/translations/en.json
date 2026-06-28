@@ -1,0 +1,75 @@
+{
+  "appName": "Momentum",
+  "nav": {
+    "timer": "Timer",
+    "tasks": "Tasks",
+    "settings": "Settings"
+  },
+  "phase": {
+    "focus": "Focus",
+    "shortBreak": "Short Break",
+    "longBreak": "Long Break"
+  },
+  "timer": {
+    "start": "Start Focus",
+    "startBreak": "Start Break",
+    "pause": "Pause",
+    "resumeFocus": "Resume Focus",
+    "resumeBreak": "Resume Break",
+    "reset": "Reset",
+    "skip": "Skip",
+    "next": "Up Next",
+    "deepWork": "Deep Work Session",
+    "periodsLeft": "{} focus periods left",
+    "noTask": "No tasks yet",
+    "addFirstTask": "Add your first task",
+    "sessionComplete": "Session Complete!",
+    "breakComplete": "Break's Over!",
+    "timeToFocus": "Time to focus"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Customize your focus environment.",
+    "durations": "Timer Durations",
+    "appearance": "Appearance",
+    "focus": "Focus",
+    "shortBreak": "Short Break",
+    "longBreak": "Long Break",
+    "minutes": "{} min",
+    "longBreakInterval": "Long Break Interval",
+    "sessions": "{} sessions",
+    "darkMode": "Dark Mode",
+    "darkModeDesc": "Set for low-light environments",
+    "accentColor": "ACCENT COLOR",
+    "language": "Language",
+    "languageDesc": "Choose the app language",
+    "autoStart": "Auto Start",
+    "autoStartDesc": "Automatically start the next session",
+    "deepWorkMode": "Deep Work Mode",
+    "deepWorkDesc": "Premium features enabled."
+  },
+  "tasks": {
+    "title": "Today's Focus",
+    "pomodoroProgress": "{} / {} Pomodoro",
+    "pomodoroCount": "{} / {} Pomodoro",
+    "estimated": "Est. {} Pomodoros",
+    "emptyTitle": "No tasks yet",
+    "emptyState": "Stay in flow with planned steps.",
+    "addTask": "Add Task",
+    "newTask": "New Task",
+    "editTask": "Edit Task",
+    "taskName": "Task name",
+    "taskNameHint": "What will you work on?",
+    "estimatedPomodoros": "Estimated Pomodoros",
+    "add": "Add",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this task?"
+  },
+  "language": {
+    "tr": "Turkish",
+    "en": "English",
+    "de": "German"
+  }
+}

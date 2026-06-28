@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Momentum - Ayarlar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#cfbcff",
+                    "primary": "#4f378a",
+                    "surface-container-high": "#ece6ee",
+                    "on-tertiary-fixed-variant": "#594400",
+                    "on-surface-variant": "#494551",
+                    "surface-dim": "#ded8e0",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#cfbcff",
+                    "primary-container": "#6750a4",
+                    "secondary": "#63597c",
+                    "surface-variant": "#e6e0e9",
+                    "on-surface": "#1d1b20",
+                    "on-secondary-fixed-variant": "#4b4263",
+                    "tertiary-container": "#c9a74d",
+                    "secondary-fixed-dim": "#cdc0e9",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#e0d2ff",
+                    "surface": "#fdf7ff",
+                    "on-secondary-container": "#645a7d",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1d1b20",
+                    "surface-container": "#f2ecf4",
+                    "background": "#fdf7ff",
+                    "surface-tint": "#6750a4",
+                    "surface-container-low": "#f8f2fa",
+                    "on-primary-fixed": "#22005d",
+                    "on-primary-fixed-variant": "#4f378a",
+                    "tertiary-fixed-dim": "#e7c365",
+                    "tertiary-fixed": "#ffdf93",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f5eff7",
+                    "primary-fixed": "#e9ddff",
+                    "on-tertiary-fixed": "#241a00",
+                    "surface-bright": "#fdf7ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e6e0e9",
+                    "on-secondary-fixed": "#1f1635",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#e1d4fd",
+                    "tertiary": "#765b00",
+                    "on-tertiary-container": "#503d00",
+                    "secondary-fixed": "#e9ddff",
+                    "outline-variant": "#cbc4d2",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "outline": "#7a7582",
+                    "inverse-surface": "#322f35"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "md": "16px",
+                    "xl": "40px",
+                    "xs": "4px",
+                    "xxl": "64px",
+                    "sm": "8px",
+                    "unit": "8px",
+                    "container-max": "480px"
+            },
+            "fontFamily": {
+                    "display-timer-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-timer": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-timer-mobile": ["80px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-timer": ["120px", {"lineHeight": "120px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #4f378a;
+            cursor: pointer;
+            box-shadow: 0 0 2px rgba(0,0,0,0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="w-full top-0 bg-surface dark:bg-surface-dim z-50">
+<div class="flex items-center justify-between px-lg py-md w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="timer">timer</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Momentum</h1>
+</div>
+<button class="p-sm rounded-full hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest/50 transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-outline" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-container-max px-lg pt-md pb-xxl space-y-xxl">
+<!-- Page Title -->
+<section>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Ayarlar</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Odaklanma ortamınızı özelleştirin.</p>
+</section>
+<!-- Timer Durations Section -->
+<section class="space-y-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+<h3 class="font-headline-md text-headline-md">Zamanlayıcı Süreleri</h3>
+</div>
+<div class="space-y-xl bg-surface-container-low p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<!-- Focus -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Odak</label>
+<span class="font-label-sm text-label-sm text-primary font-bold" id="focus-val">25 dk</span>
+</div>
+<input class="w-full h-1 bg-surface-variant rounded-full appearance-none accent-primary cursor-pointer" max="60" min="1" oninput="document.getElementById('focus-val').innerText = this.value + ' dk'" type="range" value="25"/>
+</div>
+<!-- Short Break -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Kısa Mola</label>
+<span class="font-label-sm text-label-sm text-secondary font-bold" id="short-val">5 dk</span>
+</div>
+<input class="w-full h-1 bg-surface-variant rounded-full appearance-none accent-secondary cursor-pointer" max="15" min="1" oninput="document.getElementById('short-val').innerText = this.value + ' dk'" type="range" value="5"/>
+</div>
+<!-- Long Break -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Uzun Mola</label>
+<span class="font-label-sm text-label-sm text-tertiary font-bold" id="long-val">15 dk</span>
+</div>
+<input class="w-full h-1 bg-surface-variant rounded-full appearance-none accent-tertiary cursor-pointer" max="45" min="5" oninput="document.getElementById('long-val').innerText = this.value + ' dk'" type="range" value="15"/>
+</div>
+</div>
+</section>
+<!-- Theme & Appearance Section -->
+<section class="space-y-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="palette">palette</span>
+<h3 class="font-headline-md text-headline-md">Görünüm</h3>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] space-y-lg">
+<!-- Mode Toggle -->
+<div class="flex justify-between items-center">
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Koyu Mod</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Düşük ışıklı ortamlar için ayarla</p>
+</div>
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-surface-variant transition-colors focus:outline-none dark:bg-primary" onclick="document.documentElement.classList.toggle('dark')">
+<span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1 dark:translate-x-6"></span>
+</button>
+</div>
+<div class="h-px bg-outline-variant/30"></div>
+<!-- Color Accents -->
+<div class="space-y-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">RENK VURGUSU</p>
+<div class="flex gap-md">
+<button class="w-10 h-10 rounded-full bg-[#4f378a] ring-2 ring-primary ring-offset-2 border-none"></button>
+<button class="w-10 h-10 rounded-full bg-[#EF4444] border-none hover:scale-105 transition-transform"></button>
+<button class="w-10 h-10 rounded-full bg-[#10B981] border-none hover:scale-105 transition-transform"></button>
+<button class="w-10 h-10 rounded-full bg-[#3B82F6] border-none hover:scale-105 transition-transform"></button>
+<button class="w-10 h-10 rounded-full bg-[#F59E0B] border-none hover:scale-105 transition-transform"></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Notification Banner Style -->
+<div class="relative overflow-hidden rounded-xl h-32 w-full">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Minimalist bir dijital arka plan, yumuşak mor ve lavanta geçişleri. Aydınlatma yayılmış ve sakin, üretkenlik uygulaması için uygun huzurlu bir odaklanma atmosferi yaratıyor. Hafif organik şekiller arka planda yüzüyor, dikkat dağıtmadan derinlik katıyor. Estetik temiz, modern ve premium bir teknoloji tasarım sistemiyle uyumlu." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDTRod1BpO_Ly7cAy4iqSF_tEIl1cH6fz0JBhCb5m7oDDXmh2SoEtYqnjGDRfGpZj3hOYkX_J1D267Ptw_HRA2cXo6XgUr-6CjF1hq6WaK4m7CDjCuRypFOidD60KD7gJ1TZDN1zglv1xcgFKF1j3OGN69lxIes3zqMQhShfTXuCPU5bW-rESgMLlUuqu4_XIZxnBfU7yzzmbIAoQrsqwXU6BXshUNOSA4Y2Z94HpMAtATW9FQ9o6TXlvTjpqYmAKFZWD2OeuM0Zos')"></div>
+<div class="absolute inset-0 bg-primary/20 flex items-center p-lg">
+<div class="text-on-primary">
+<p class="font-headline-md text-headline-md font-bold">Derin Çalışma Modu</p>
+<p class="font-label-sm text-label-sm">Premium özellikler etkin.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-md pb-lg pt-sm bg-surface-container-low dark:bg-inverse-surface shadow-[0px_-4px_20px_rgba(0,0,0,0.04)] z-50">
+<!-- Timer Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-lg py-xs hover:bg-surface-variant dark:hover:bg-surface-container-high transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-label-sm text-label-sm-mobile">Zamanlayıcı</span>
+</a>
+<!-- Tasks Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-lg py-xs hover:bg-surface-variant dark:hover:bg-surface-container-high transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+<span class="font-label-sm text-label-sm-mobile">Görevler</span>
+</a>
+<!-- Settings Tab (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-lg py-xs transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm-mobile">Ayarlar</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-95');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('scale-95');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,75 @@
+{
+  "appName": "Momentum",
+  "nav": {
+    "timer": "Timer",
+    "tasks": "Aufgaben",
+    "settings": "Einstellungen"
+  },
+  "phase": {
+    "focus": "Fokus",
+    "shortBreak": "Kurze Pause",
+    "longBreak": "Lange Pause"
+  },
+  "timer": {
+    "start": "Fokus starten",
+    "startBreak": "Pause starten",
+    "pause": "Pausieren",
+    "resumeFocus": "Fokus fortsetzen",
+    "resumeBreak": "Pause fortsetzen",
+    "reset": "Zurücksetzen",
+    "skip": "Überspringen",
+    "next": "Als Nächstes",
+    "deepWork": "Deep-Work-Sitzung",
+    "periodsLeft": "{} Fokusphasen übrig",
+    "noTask": "Noch keine Aufgaben",
+    "addFirstTask": "Erste Aufgabe hinzufügen",
+    "sessionComplete": "Sitzung abgeschlossen!",
+    "breakComplete": "Pause vorbei!",
+    "timeToFocus": "Zeit für Fokus"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "subtitle": "Passe deine Fokusumgebung an.",
+    "durations": "Timer-Dauern",
+    "appearance": "Darstellung",
+    "focus": "Fokus",
+    "shortBreak": "Kurze Pause",
+    "longBreak": "Lange Pause",
+    "minutes": "{} Min",
+    "longBreakInterval": "Intervall für lange Pause",
+    "sessions": "{} Sitzungen",
+    "darkMode": "Dunkelmodus",
+    "darkModeDesc": "Für dunkle Umgebungen einstellen",
+    "accentColor": "AKZENTFARBE",
+    "language": "Sprache",
+    "languageDesc": "App-Sprache wählen",
+    "autoStart": "Automatisch starten",
+    "autoStartDesc": "Nächste Sitzung automatisch starten",
+    "deepWorkMode": "Deep-Work-Modus",
+    "deepWorkDesc": "Premium-Funktionen aktiviert."
+  },
+  "tasks": {
+    "title": "Heutiger Fokus",
+    "pomodoroProgress": "{} / {} Pomodoro",
+    "pomodoroCount": "{} / {} Pomodoro",
+    "estimated": "Geschätzt {} Pomodoros",
+    "emptyTitle": "Noch keine Aufgaben",
+    "emptyState": "Bleib mit geplanten Schritten im Flow.",
+    "addTask": "Aufgabe hinzufügen",
+    "newTask": "Neue Aufgabe",
+    "editTask": "Aufgabe bearbeiten",
+    "taskName": "Aufgabenname",
+    "taskNameHint": "Woran wirst du arbeiten?",
+    "estimatedPomodoros": "Geschätzte Pomodoros",
+    "add": "Hinzufügen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "deleteConfirm": "Diese Aufgabe löschen?"
+  },
+  "language": {
+    "tr": "Türkisch",
+    "en": "Englisch",
+    "de": "Deutsch"
+  }
+}

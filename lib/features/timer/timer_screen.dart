@@ -1,0 +1,225 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../tasks/tasks_controller.dart';
+import 'timer_controller.dart';
+import 'timer_state.dart';
+import 'widgets/timer_ring.dart';
+
+class TimerScreen extends ConsumerWidget {
+  const TimerScreen({super.key});
+
+  String _phaseKey(TimerPhase phase) => switch (phase) {
+    TimerPhase.focus => 'phase.focus',
+    TimerPhase.shortBreak => 'phase.shortBreak',
+    TimerPhase.longBreak => 'phase.longBreak',
+  };
+
+  String _startLabel(TimerState s) {
+    if (s.isRunning) return 'timer.pause';
+    final isFocus = s.phase == TimerPhase.focus;
+    final fresh = s.timeLeft == s.totalSeconds;
+    if (fresh) return isFocus ? 'timer.start' : 'timer.startBreak';
+    return isFocus ? 'timer.resumeFocus' : 'timer.resumeBreak';
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = Theme.of(context).colorScheme;
+    final state = ref.watch(timerProvider);
+    final controller = ref.read(timerProvider.notifier);
+    final nextTask = ref.watch(nextTaskProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: AppTheme.lg,
+        title: Row(
+          children: [
+            Icon(Icons.timer_outlined, color: scheme.primary),
+            const SizedBox(width: AppTheme.sm),
+            Text(
+              'appName'.tr(),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                color: scheme.primary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            onPressed: () => context.go('/settings'),
+            icon: Icon(Icons.account_circle_outlined,
+                color: scheme.onSurfaceVariant),
+          ),
+          const SizedBox(width: AppTheme.sm),
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+              AppTheme.lg, AppTheme.lg, AppTheme.lg, AppTheme.xxl),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _SessionDots(
+                count: state.longBreakInterval,
+                filled: state.cyclePosition,
+              ),
+              const SizedBox(height: AppTheme.xl),
+              Center(
+                child: TimerRing(
+                  progress: state.progress,
+                  time: state.formatted,
+                  label: _phaseKey(state.phase).tr(),
+                ),
+              ),
+              const SizedBox(height: AppTheme.xl),
+              FilledButton(
+                onPressed: controller.toggle,
+                style: FilledButton.styleFrom(
+                  backgroundColor: state.isRunning ? scheme.error : null,
+                  foregroundColor: state.isRunning ? scheme.onError : null,
+                ),
+                child: Text(_startLabel(state).tr()),
+              ),
+              const SizedBox(height: AppTheme.md),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: controller.reset,
+                      icon: const Icon(Icons.refresh, size: 20),
+                      label: Text('timer.reset'.tr()),
+                    ),
+                  ),
+                  const SizedBox(width: AppTheme.md),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: controller.skip,
+                      icon: const Icon(Icons.skip_next, size: 20),
+                      label: Text('timer.skip'.tr()),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppTheme.xxl),
+              Text(
+                'timer.next'.tr(),
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: AppTheme.md),
+              _NextTaskCard(
+                title: nextTask?.title ?? 'timer.noTask'.tr(),
+                subtitle: nextTask == null
+                    ? 'timer.addFirstTask'.tr()
+                    : 'timer.periodsLeft'.tr(
+                        args: [
+                          (nextTask.estimated - nextTask.completedPomodoros)
+                              .clamp(0, nextTask.estimated)
+                              .toString(),
+                        ],
+                      ),
+                onTap: () => context.go('/tasks'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SessionDots extends StatelessWidget {
+  const _SessionDots({required this.count, required this.filled});
+
+  final int count;
+  final int filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < count; i++)
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: i < filled ? scheme.primary : scheme.outlineVariant,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _NextTaskCard extends StatelessWidget {
+  const _NextTaskCard({
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppTheme.radiusXl),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(AppTheme.md),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(AppTheme.sm),
+                decoration: BoxDecoration(
+                  color: scheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+                ),
+                child: Icon(
+                  Icons.format_list_bulleted,
+                  color: scheme.onPrimaryContainer,
+                ),
+              ),
+              const SizedBox(width: AppTheme.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      subtitle,
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, color: scheme.onSurfaceVariant),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
