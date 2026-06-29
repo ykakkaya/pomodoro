@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_accent.dart';
 import '../../core/theme/app_theme.dart';
+import '../pro/paywall_sheet.dart';
+import '../pro/pro_controller.dart';
 import 'settings_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -14,6 +16,7 @@ class SettingsScreen extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final settings = ref.watch(settingsProvider);
     final controller = ref.read(settingsProvider.notifier);
+    final isPro = ref.watch(proProvider.select((s) => s.isPro));
 
     return Scaffold(
       appBar: AppBar(
@@ -49,51 +52,59 @@ class SettingsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppTheme.xl),
 
-            // ---- Timer durations ----
-            _SectionHeader(icon: Icons.schedule, title: 'settings.durations'.tr()),
+            // ---- Timer durations (Pro-gated) ----
+            _SectionHeader(
+              icon: Icons.schedule,
+              title: 'settings.durations'.tr(),
+              trailing: isPro ? null : const _ProPill(),
+            ),
             const SizedBox(height: AppTheme.md),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(AppTheme.lg),
-                child: Column(
-                  children: [
-                    _DurationSlider(
-                      label: 'settings.focus'.tr(),
-                      value: settings.focusMinutes,
-                      min: 1,
-                      max: 60,
-                      color: scheme.primary,
-                      onChanged: controller.setFocusMinutes,
-                    ),
-                    const SizedBox(height: AppTheme.lg),
-                    _DurationSlider(
-                      label: 'settings.shortBreak'.tr(),
-                      value: settings.shortBreakMinutes,
-                      min: 1,
-                      max: 15,
-                      color: scheme.secondary,
-                      onChanged: controller.setShortBreakMinutes,
-                    ),
-                    const SizedBox(height: AppTheme.lg),
-                    _DurationSlider(
-                      label: 'settings.longBreak'.tr(),
-                      value: settings.longBreakMinutes,
-                      min: 5,
-                      max: 45,
-                      color: scheme.tertiary,
-                      onChanged: controller.setLongBreakMinutes,
-                    ),
-                    const Divider(height: AppTheme.xl),
-                    _StepperRow(
-                      label: 'settings.longBreakInterval'.tr(),
-                      value: settings.longBreakInterval,
-                      suffix: 'settings.sessions'
-                          .tr(args: ['${settings.longBreakInterval}']),
-                      min: 2,
-                      max: 8,
-                      onChanged: controller.setLongBreakInterval,
-                    ),
-                  ],
+            _LockableSection(
+              locked: !isPro,
+              onLockedTap: () => showProPaywall(context),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppTheme.lg),
+                  child: Column(
+                    children: [
+                      _DurationSlider(
+                        label: 'settings.focus'.tr(),
+                        value: settings.focusMinutes,
+                        min: 1,
+                        max: 60,
+                        color: scheme.primary,
+                        onChanged: controller.setFocusMinutes,
+                      ),
+                      const SizedBox(height: AppTheme.lg),
+                      _DurationSlider(
+                        label: 'settings.shortBreak'.tr(),
+                        value: settings.shortBreakMinutes,
+                        min: 1,
+                        max: 15,
+                        color: scheme.secondary,
+                        onChanged: controller.setShortBreakMinutes,
+                      ),
+                      const SizedBox(height: AppTheme.lg),
+                      _DurationSlider(
+                        label: 'settings.longBreak'.tr(),
+                        value: settings.longBreakMinutes,
+                        min: 5,
+                        max: 45,
+                        color: scheme.tertiary,
+                        onChanged: controller.setLongBreakMinutes,
+                      ),
+                      const Divider(height: AppTheme.xl),
+                      _StepperRow(
+                        label: 'settings.longBreakInterval'.tr(),
+                        value: settings.longBreakInterval,
+                        suffix: 'settings.sessions'
+                            .tr(args: ['${settings.longBreakInterval}']),
+                        min: 2,
+                        max: 8,
+                        onChanged: controller.setLongBreakInterval,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -183,10 +194,15 @@ class SettingsScreen extends ConsumerWidget {
 }
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.icon, required this.title});
+  const _SectionHeader({
+    required this.icon,
+    required this.title,
+    this.trailing,
+  });
 
   final IconData icon;
   final String title;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -196,6 +212,82 @@ class _SectionHeader extends StatelessWidget {
         Icon(icon, color: scheme.primary, size: 22),
         const SizedBox(width: AppTheme.sm),
         Text(title, style: Theme.of(context).textTheme.headlineMedium),
+        if (trailing != null) ...[
+          const SizedBox(width: AppTheme.sm),
+          trailing!,
+        ],
+      ],
+    );
+  }
+}
+
+/// Small "PRO" pill used to flag Pro-only sections.
+class _ProPill extends StatelessWidget {
+  const _ProPill();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppTheme.sm, vertical: 2),
+      decoration: BoxDecoration(
+        color: scheme.primary.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.lock, size: 12, color: scheme.primary),
+          const SizedBox(width: 4),
+          Text(
+            'pro.badge'.tr(),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: scheme.primary,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1,
+                ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Wraps a [child] that is interactive only for Pro users. When [locked], the
+/// inner controls are dimmed and disabled, and tapping anywhere opens the
+/// paywall via [onLockedTap].
+class _LockableSection extends StatelessWidget {
+  const _LockableSection({
+    required this.locked,
+    required this.onLockedTap,
+    required this.child,
+  });
+
+  final bool locked;
+  final VoidCallback onLockedTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!locked) return child;
+    return Stack(
+      children: [
+        // Disable the real controls so drags/taps don't slip through.
+        Opacity(
+          opacity: 0.55,
+          child: AbsorbPointer(child: child),
+        ),
+        // Transparent tap layer that routes any interaction to the paywall.
+        Positioned.fill(
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(AppTheme.lg),
+              onTap: onLockedTap,
+            ),
+          ),
+        ),
       ],
     );
   }

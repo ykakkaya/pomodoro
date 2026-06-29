@@ -1,4 +1,4 @@
-package com.momentum.pomodoro
+package com.ykakkaya.novapomodoro
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,5 +1,5 @@
 {
-  "appName": "Momentum",
+  "appName": "Nova Pomodoro",
   "nav": {
     "timer": "Timer",
     "tasks": "Aufgaben",
@@ -78,9 +78,25 @@
     "delete": "Löschen",
     "deleteConfirm": "Diese Aufgabe löschen?"
   },
+  "pro": {
+    "badge": "PRO",
+    "title": "Nova Pro",
+    "tagline": "Stelle deine Timer-Dauern genau nach deinem Arbeitsstil ein.",
+    "feature1": "Individuelle Fokus- und Pausenzeiten",
+    "feature2": "Anpassbares Intervall für lange Pausen",
+    "feature3": "Jederzeit in den Store-Einstellungen kündbar",
+    "cta": "Abonnieren",
+    "buy": "{} / Monat",
+    "buyLoading": "Wird verarbeitet…",
+    "restore": "Käufe wiederherstellen",
+    "unavailable": "Der Store ist derzeit nicht verfügbar.",
+    "thanks": "Danke! Pro ist jetzt aktiv.",
+    "legal": "Verlängert sich monatlich automatisch bis zur Kündigung. Jederzeit in deinen Store-Kontoeinstellungen kündbar."
+  },
   "language": {
     "tr": "Türkisch",
     "en": "Englisch",
-    "de": "Deutsch"
+    "de": "Deutsch",
+    "fr": "Französisch"
   }
 }

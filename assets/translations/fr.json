@@ -1,0 +1,102 @@
+{
+  "appName": "Nova Pomodoro",
+  "nav": {
+    "timer": "Minuteur",
+    "tasks": "Tâches",
+    "settings": "Réglages"
+  },
+  "phase": {
+    "focus": "Concentration",
+    "shortBreak": "Pause courte",
+    "longBreak": "Pause longue"
+  },
+  "notif": {
+    "focusDone": {
+      "title": "Concentration terminée !",
+      "body": "Beau travail. C'est l'heure de la pause."
+    },
+    "breakDone": {
+      "title": "Pause terminée !",
+      "body": "C'est l'heure de se concentrer."
+    }
+  },
+  "timer": {
+    "start": "Démarrer la concentration",
+    "startBreak": "Démarrer la pause",
+    "pause": "Pause",
+    "resumeFocus": "Reprendre la concentration",
+    "resumeBreak": "Reprendre la pause",
+    "reset": "Réinitialiser",
+    "skip": "Passer",
+    "next": "À suivre",
+    "deepWork": "Session de travail intense",
+    "periodsLeft": "{} périodes de concentration restantes",
+    "noTask": "Aucune tâche pour le moment",
+    "addFirstTask": "Ajoutez votre première tâche",
+    "sessionComplete": "Session terminée !",
+    "breakComplete": "Pause terminée !",
+    "timeToFocus": "C'est l'heure de se concentrer",
+    "tapToStop": "Touchez pour arrêter",
+    "workingOn": "En cours",
+    "upNextTask": "À suivre"
+  },
+  "settings": {
+    "title": "Réglages",
+    "subtitle": "Personnalisez votre environnement de concentration.",
+    "durations": "Durées du minuteur",
+    "appearance": "Apparence",
+    "focus": "Concentration",
+    "shortBreak": "Pause courte",
+    "longBreak": "Pause longue",
+    "minutes": "{} min",
+    "longBreakInterval": "Intervalle de pause longue",
+    "sessions": "{} sessions",
+    "darkMode": "Mode sombre",
+    "darkModeDesc": "Réglé pour les environnements peu éclairés",
+    "accentColor": "COULEUR D'ACCENT",
+    "language": "Langue",
+    "languageDesc": "Choisissez la langue de l'application",
+    "autoStart": "Démarrage automatique",
+    "autoStartDesc": "Démarrer automatiquement la session suivante"
+  },
+  "tasks": {
+    "title": "Concentration du jour",
+    "pomodoroProgress": "{} / {} Pomodoro",
+    "pomodoroCount": "{} / {} Pomodoro",
+    "estimated": "Est. {} Pomodoros",
+    "emptyTitle": "Aucune tâche pour le moment",
+    "emptyState": "Restez concentré avec des étapes planifiées.",
+    "addTask": "Ajouter une tâche",
+    "newTask": "Nouvelle tâche",
+    "editTask": "Modifier la tâche",
+    "taskName": "Nom de la tâche",
+    "taskNameHint": "Sur quoi allez-vous travailler ?",
+    "estimatedPomodoros": "Pomodoros estimés",
+    "add": "Ajouter",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer cette tâche ?"
+  },
+  "pro": {
+    "badge": "PRO",
+    "title": "Nova Pro",
+    "tagline": "Réglez les durées du minuteur exactement comme vous travaillez.",
+    "feature1": "Durées de concentration et de pause personnalisées",
+    "feature2": "Intervalle de pause longue ajustable",
+    "feature3": "Annulez à tout moment dans les réglages du store",
+    "cta": "S'abonner",
+    "buy": "{} / mois",
+    "buyLoading": "Traitement…",
+    "restore": "Restaurer les achats",
+    "unavailable": "La boutique est actuellement indisponible.",
+    "thanks": "Merci ! Pro est maintenant activé.",
+    "legal": "Renouvellement automatique mensuel jusqu'à résiliation. Annulez à tout moment dans les réglages de votre compte."
+  },
+  "language": {
+    "tr": "Turc",
+    "en": "Anglais",
+    "de": "Allemand",
+    "fr": "Français"
+  }
+}

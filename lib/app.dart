@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/theme/app_theme.dart';
+import 'features/pro/pro_controller.dart';
 import 'features/settings/settings_controller.dart';
 import 'features/timer/timer_controller.dart';
 import 'routing/app_router.dart';
@@ -52,6 +53,9 @@ class _MomentumAppState extends ConsumerState<MomentumApp>
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
+    // Keep the Pro controller alive for the app's lifetime so its store
+    // purchase-stream subscription catches async/restored purchases.
+    ref.watch(proProvider.select((s) => s.isPro));
 
     return MaterialApp.router(
       title: 'Momentum',

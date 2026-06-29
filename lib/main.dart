@@ -15,6 +15,7 @@ Future<void> main() async {
   final prefs = PrefsService();
   final initialSettings = await prefs.loadSettings();
   final initialTasks = await prefs.loadTasks();
+  final initialPro = await prefs.loadPro();
 
   // Set up the local-notification alarm (fires when the app is backgrounded).
   final notifications = NotificationService();
@@ -22,7 +23,12 @@ Future<void> main() async {
 
   runApp(
     EasyLocalization(
-      supportedLocales: const [Locale('tr'), Locale('en'), Locale('de')],
+      supportedLocales: const [
+        Locale('tr'),
+        Locale('en'),
+        Locale('de'),
+        Locale('fr'),
+      ],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
       startLocale: const Locale('tr'),
@@ -32,6 +38,7 @@ Future<void> main() async {
           prefsServiceProvider.overrideWithValue(prefs),
           initialSettingsProvider.overrideWithValue(initialSettings),
           initialTasksProvider.overrideWithValue(initialTasks),
+          initialProProvider.overrideWithValue(initialPro),
           notificationServiceProvider.overrideWithValue(notifications),
         ],
         child: const MomentumApp(),

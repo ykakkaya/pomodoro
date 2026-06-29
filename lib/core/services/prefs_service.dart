@@ -24,6 +24,7 @@ class PrefsService {
   static const _kAccent = 'accent';
   static const _kAutoStart = 'auto_start';
   static const _kTasks = 'tasks';
+  static const _kPro = 'pro_unlocked';
 
   Future<SettingsState> loadSettings() async {
     return SettingsState(
@@ -46,6 +47,13 @@ class PrefsService {
     await _prefs.setString(_kAccent, s.accent.name);
     await _prefs.setBool(_kAutoStart, s.autoStart);
   }
+
+  /// Whether the Pro entitlement has been unlocked on this device. Cached
+  /// locally so the app starts unlocked instantly; the store's purchase
+  /// stream remains the source of truth and re-confirms on launch/restore.
+  Future<bool> loadPro() async => await _prefs.getBool(_kPro) ?? false;
+
+  Future<void> savePro(bool value) async => _prefs.setBool(_kPro, value);
 
   Future<List<Task>> loadTasks() async {
     final raw = await _prefs.getString(_kTasks);

@@ -1,5 +1,5 @@
 {
-  "appName": "Momentum",
+  "appName": "Nova Pomodoro",
   "nav": {
     "timer": "Zamanlayıcı",
     "tasks": "Görevler",
@@ -78,9 +78,25 @@
     "delete": "Sil",
     "deleteConfirm": "Bu görev silinsin mi?"
   },
+  "pro": {
+    "badge": "PRO",
+    "title": "Nova Pro",
+    "tagline": "Zamanlayıcı sürelerini tam sana göre ayarla.",
+    "feature1": "Özel odak ve mola süreleri",
+    "feature2": "Ayarlanabilir uzun mola aralığı",
+    "feature3": "İstediğin zaman mağaza ayarlarından iptal et",
+    "cta": "Abone Ol",
+    "buy": "{} / ay",
+    "buyLoading": "İşleniyor…",
+    "restore": "Satın alımları geri yükle",
+    "unavailable": "Mağaza şu anda kullanılamıyor.",
+    "thanks": "Teşekkürler! Pro artık etkin.",
+    "legal": "İptal edilene kadar her ay otomatik yenilenir. İstediğin zaman mağaza hesap ayarlarından iptal edebilirsin."
+  },
   "language": {
     "tr": "Türkçe",
     "en": "İngilizce",
-    "de": "Almanca"
+    "de": "Almanca",
+    "fr": "Fransızca"
   }
 }
