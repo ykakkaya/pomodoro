@@ -10,6 +10,16 @@
     "shortBreak": "Short Break",
     "longBreak": "Long Break"
   },
+  "notif": {
+    "focusDone": {
+      "title": "Focus complete!",
+      "body": "Great work. Time for a break."
+    },
+    "breakDone": {
+      "title": "Break over!",
+      "body": "Time to focus."
+    }
+  },
   "timer": {
     "start": "Start Focus",
     "startBreak": "Start Break",
@@ -25,7 +35,10 @@
     "addFirstTask": "Add your first task",
     "sessionComplete": "Session Complete!",
     "breakComplete": "Break's Over!",
-    "timeToFocus": "Time to focus"
+    "timeToFocus": "Time to focus",
+    "tapToStop": "Tap to stop",
+    "workingOn": "Working on",
+    "upNextTask": "Up next"
   },
   "settings": {
     "title": "Settings",
@@ -44,9 +57,7 @@
     "language": "Language",
     "languageDesc": "Choose the app language",
     "autoStart": "Auto Start",
-    "autoStartDesc": "Automatically start the next session",
-    "deepWorkMode": "Deep Work Mode",
-    "deepWorkDesc": "Premium features enabled."
+    "autoStartDesc": "Automatically start the next session"
   },
   "tasks": {
     "title": "Today's Focus",

@@ -11,6 +11,8 @@ class TimerRing extends StatelessWidget {
     required this.progress,
     required this.time,
     required this.label,
+    this.alarmRinging = false,
+    this.dismissHint,
   });
 
   /// 0.0 → 1.0 elapsed fraction.
@@ -18,18 +20,24 @@ class TimerRing extends StatelessWidget {
   final String time;
   final String label;
 
+  /// When true, the ring highlights and shows [dismissHint] in place of the
+  /// phase label to signal that tapping it silences the alarm.
+  final bool alarmRinging;
+  final String? dismissHint;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final caption = alarmRinging && dismissHint != null ? dismissHint! : label;
     return AspectRatio(
       aspectRatio: 1,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 320, maxHeight: 320),
         child: CustomPaint(
           painter: _RingPainter(
-            progress: progress.clamp(0.0, 1.0),
+            progress: alarmRinging ? 1.0 : progress.clamp(0.0, 1.0),
             track: scheme.surfaceContainerHighest,
-            arc: scheme.primary,
+            arc: alarmRinging ? scheme.error : scheme.primary,
           ),
           child: Center(
             child: Column(
@@ -41,9 +49,9 @@ class TimerRing extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  label.toUpperCase(),
+                  caption.toUpperCase(),
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
+                    color: alarmRinging ? scheme.error : scheme.onSurfaceVariant,
                     letterSpacing: 2,
                     fontWeight: FontWeight.w500,
                   ),

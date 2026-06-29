@@ -31,7 +31,9 @@ class TimerScreen extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final state = ref.watch(timerProvider);
     final controller = ref.read(timerProvider.notifier);
-    final nextTask = ref.watch(nextTaskProvider);
+    final activeTask = ref.watch(activeTaskProvider);
+    final showActiveTask =
+        state.phase == TimerPhase.focus && activeTask != null;
 
     return Scaffold(
       appBar: AppBar(
@@ -52,7 +54,7 @@ class TimerScreen extends ConsumerWidget {
         actions: [
           IconButton(
             onPressed: () => context.go('/settings'),
-            icon: Icon(Icons.account_circle_outlined,
+            icon: Icon(Icons.settings_outlined,
                 color: scheme.onSurfaceVariant),
           ),
           const SizedBox(width: AppTheme.sm),
@@ -69,12 +71,27 @@ class TimerScreen extends ConsumerWidget {
                 count: state.longBreakInterval,
                 filled: state.cyclePosition,
               ),
+              if (showActiveTask) ...[
+                const SizedBox(height: AppTheme.lg),
+                _ActiveTaskBanner(
+                  title: activeTask.title,
+                  pomodorosDone: activeTask.completedPomodoros,
+                  pomodorosTotal: activeTask.estimated,
+                  running: state.isRunning,
+                ),
+              ],
               const SizedBox(height: AppTheme.xl),
               Center(
-                child: TimerRing(
-                  progress: state.progress,
-                  time: state.formatted,
-                  label: _phaseKey(state.phase).tr(),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: state.isAlarmRinging ? controller.dismissAlarm : null,
+                  child: TimerRing(
+                    progress: state.progress,
+                    time: state.formatted,
+                    label: _phaseKey(state.phase).tr(),
+                    alarmRinging: state.isAlarmRinging,
+                    dismissHint: 'timer.tapToStop'.tr(),
+                  ),
                 ),
               ),
               const SizedBox(height: AppTheme.xl),
@@ -113,13 +130,13 @@ class TimerScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppTheme.md),
               _NextTaskCard(
-                title: nextTask?.title ?? 'timer.noTask'.tr(),
-                subtitle: nextTask == null
+                title: activeTask?.title ?? 'timer.noTask'.tr(),
+                subtitle: activeTask == null
                     ? 'timer.addFirstTask'.tr()
                     : 'timer.periodsLeft'.tr(
                         args: [
-                          (nextTask.estimated - nextTask.completedPomodoros)
-                              .clamp(0, nextTask.estimated)
+                          (activeTask.estimated - activeTask.completedPomodoros)
+                              .clamp(0, activeTask.estimated)
                               .toString(),
                         ],
                       ),
@@ -128,6 +145,77 @@ class TimerScreen extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Shows which task the current focus session belongs to, right above the ring.
+class _ActiveTaskBanner extends StatelessWidget {
+  const _ActiveTaskBanner({
+    required this.title,
+    required this.pomodorosDone,
+    required this.pomodorosTotal,
+    required this.running,
+  });
+
+  final String title;
+  final int pomodorosDone;
+  final int pomodorosTotal;
+  final bool running;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppTheme.md, vertical: AppTheme.sm),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(AppTheme.radiusXl),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            running ? Icons.play_circle : Icons.flag_outlined,
+            size: 18,
+            color: scheme.primary,
+          ),
+          const SizedBox(width: AppTheme.sm),
+          Flexible(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  (running ? 'timer.workingOn' : 'timer.upNextTask').tr(),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: scheme.primary,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.5,
+                      ),
+                ),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurface,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppTheme.sm),
+          Text(
+            'tasks.pomodoroCount'.tr(args: ['$pomodorosDone', '$pomodorosTotal']),
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+          ),
+        ],
       ),
     );
   }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
 import 'core/providers.dart';
+import 'core/services/notification_service.dart';
 import 'core/services/prefs_service.dart';
 
 Future<void> main() async {
@@ -14,6 +15,10 @@ Future<void> main() async {
   final prefs = PrefsService();
   final initialSettings = await prefs.loadSettings();
   final initialTasks = await prefs.loadTasks();
+
+  // Set up the local-notification alarm (fires when the app is backgrounded).
+  final notifications = NotificationService();
+  await notifications.init();
 
   runApp(
     EasyLocalization(
@@ -27,6 +32,7 @@ Future<void> main() async {
           prefsServiceProvider.overrideWithValue(prefs),
           initialSettingsProvider.overrideWithValue(initialSettings),
           initialTasksProvider.overrideWithValue(initialTasks),
+          notificationServiceProvider.overrideWithValue(notifications),
         ],
         child: const MomentumApp(),
       ),

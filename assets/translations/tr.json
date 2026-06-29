@@ -10,6 +10,16 @@
     "shortBreak": "Kısa Mola",
     "longBreak": "Uzun Mola"
   },
+  "notif": {
+    "focusDone": {
+      "title": "Odak tamamlandı!",
+      "body": "Harika iş. Mola zamanı."
+    },
+    "breakDone": {
+      "title": "Mola bitti!",
+      "body": "Odaklanma zamanı."
+    }
+  },
   "timer": {
     "start": "Odağı Başlat",
     "startBreak": "Molayı Başlat",
@@ -25,7 +35,10 @@
     "addFirstTask": "İlk görevini ekle",
     "sessionComplete": "Oturum Tamamlandı!",
     "breakComplete": "Mola Bitti!",
-    "timeToFocus": "Odaklanma zamanı"
+    "timeToFocus": "Odaklanma zamanı",
+    "tapToStop": "Durdurmak için dokun",
+    "workingOn": "Şu an çalışılan",
+    "upNextTask": "Sıradaki"
   },
   "settings": {
     "title": "Ayarlar",
@@ -44,9 +57,7 @@
     "language": "Dil",
     "languageDesc": "Uygulama dilini seç",
     "autoStart": "Otomatik Başlat",
-    "autoStartDesc": "Sonraki oturumu otomatik başlat",
-    "deepWorkMode": "Derin Çalışma Modu",
-    "deepWorkDesc": "Premium özellikler etkin."
+    "autoStartDesc": "Sonraki oturumu otomatik başlat"
   },
   "tasks": {
     "title": "Bugünün Odağı",

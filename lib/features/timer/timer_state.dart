@@ -12,6 +12,7 @@ class TimerState {
     required this.isRunning,
     required this.completedFocusSessions,
     required this.longBreakInterval,
+    this.isAlarmRinging = false,
   });
 
   final TimerPhase phase;
@@ -28,6 +29,10 @@ class TimerState {
   final int completedFocusSessions;
 
   final int longBreakInterval;
+
+  /// True while the end-of-phase alarm is sounding; lets the UI offer a
+  /// tap-the-countdown gesture to silence it.
+  final bool isAlarmRinging;
 
   /// Fraction of the current phase elapsed, 0.0 → 1.0.
   double get progress =>
@@ -51,6 +56,7 @@ class TimerState {
     bool? isRunning,
     int? completedFocusSessions,
     int? longBreakInterval,
+    bool? isAlarmRinging,
   }) {
     return TimerState(
       phase: phase ?? this.phase,
@@ -60,6 +66,7 @@ class TimerState {
       completedFocusSessions:
           completedFocusSessions ?? this.completedFocusSessions,
       longBreakInterval: longBreakInterval ?? this.longBreakInterval,
+      isAlarmRinging: isAlarmRinging ?? this.isAlarmRinging,
     );
   }
 }

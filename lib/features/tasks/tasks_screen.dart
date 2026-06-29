@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../timer/timer_controller.dart';
@@ -16,6 +17,15 @@ class TasksScreen extends ConsumerWidget {
     if (result is TaskSaved) {
       ref.read(tasksProvider.notifier).add(result.title, result.estimated);
     }
+  }
+
+  /// Makes the tapped task the one the timer works on, then jumps to the
+  /// countdown so the user can start (or keep) the sequence on it.
+  void _startTask(BuildContext context, WidgetRef ref, Task task) {
+    if (!task.isCompleted) {
+      ref.read(activeTaskIdProvider.notifier).select(task.id);
+    }
+    context.go('/timer');
   }
 
   Future<void> _editTask(
@@ -38,6 +48,7 @@ class TasksScreen extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final tasks = ref.watch(tasksProvider);
     final timer = ref.watch(timerProvider);
+    final active = ref.watch(activeTaskProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -120,6 +131,8 @@ class TasksScreen extends ConsumerWidget {
                           key: ValueKey(task.id),
                           task: task,
                           index: index,
+                          isActive: task.id == active?.id,
+                          onTap: () => _startTask(context, ref, task),
                           onToggle: () =>
                               ref.read(tasksProvider.notifier).toggle(task.id),
                           onEdit: () => _editTask(context, ref, task),
@@ -141,6 +154,8 @@ class _TaskTile extends StatelessWidget {
     super.key,
     required this.task,
     required this.index,
+    required this.isActive,
+    required this.onTap,
     required this.onToggle,
     required this.onEdit,
     required this.onDelete,
@@ -148,6 +163,8 @@ class _TaskTile extends StatelessWidget {
 
   final Task task;
   final int index;
+  final bool isActive;
+  final VoidCallback onTap;
   final VoidCallback onToggle;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
@@ -175,9 +192,16 @@ class _TaskTile extends StatelessWidget {
         child: Opacity(
           opacity: done ? 0.6 : 1,
           child: Card(
+            shape: isActive
+                ? RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppTheme.radiusXl),
+                    side: BorderSide(color: scheme.primary, width: 1.5),
+                  )
+                : null,
             child: InkWell(
               borderRadius: BorderRadius.circular(AppTheme.radiusXl),
-              onTap: onEdit,
+              onTap: onTap,
+              onLongPress: onEdit,
               child: Padding(
                 padding: const EdgeInsets.all(AppTheme.md),
                 child: Row(

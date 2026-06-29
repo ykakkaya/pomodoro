@@ -175,41 +175,6 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            const SizedBox(height: AppTheme.xl),
-
-            // ---- Deep work banner ----
-            Container(
-              height: 120,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppTheme.radiusXl),
-                gradient: LinearGradient(
-                  colors: [scheme.primary, scheme.tertiary],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
-              padding: const EdgeInsets.all(AppTheme.lg),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'settings.deepWorkMode'.tr(),
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          color: scheme.onPrimary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                  const SizedBox(height: AppTheme.xs),
-                  Text(
-                    'settings.deepWorkDesc'.tr(),
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          color: scheme.onPrimary.withValues(alpha: 0.9),
-                        ),
-                  ),
-                ],
-              ),
-            ),
           ],
         ),
       ),

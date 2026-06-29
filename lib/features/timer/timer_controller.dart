@@ -1,8 +1,11 @@
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/services/alarm_service.dart';
+import '../../core/services/notification_service.dart';
 import '../settings/settings_controller.dart';
 import '../settings/settings_state.dart';
 import '../tasks/tasks_controller.dart';
@@ -15,6 +18,20 @@ import 'timer_state.dart';
 /// session logs a pomodoro against the active task.
 class TimerController extends Notifier<TimerState> {
   Timer? _ticker;
+
+  /// Wall-clock instant the running phase ends. Used to stay accurate across
+  /// app backgrounding (where the periodic ticker is suspended) and to schedule
+  /// the background alarm notification. Null whenever the timer is not running.
+  DateTime? _endsAt;
+
+  /// Seconds left in the running phase, derived from the wall clock so the
+  /// display self-corrects after the app was backgrounded.
+  int _remaining() {
+    final end = _endsAt;
+    if (end == null) return state.timeLeft;
+    final ms = end.difference(DateTime.now()).inMilliseconds;
+    return ms <= 0 ? 0 : (ms / 1000).ceil();
+  }
 
   @override
   TimerState build() {
@@ -59,49 +76,115 @@ class TimerController extends Notifier<TimerState> {
 
   void start() {
     if (state.isRunning) return;
-    state = state.copyWith(isRunning: true);
+    ref.read(alarmServiceProvider).stop();
+    _endsAt = DateTime.now().add(Duration(seconds: state.timeLeft));
+    state = state.copyWith(isRunning: true, isAlarmRinging: false);
     _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
 
   void pause() {
+    ref.read(alarmServiceProvider).stop();
+    ref.read(notificationServiceProvider).cancel();
     _ticker?.cancel();
     _ticker = null;
-    state = state.copyWith(isRunning: false);
+    state = state.copyWith(
+      timeLeft: _remaining(),
+      isRunning: false,
+      isAlarmRinging: false,
+    );
+    _endsAt = null;
   }
 
   /// Restarts the current phase from the top.
   void reset() {
+    ref.read(alarmServiceProvider).stop();
+    ref.read(notificationServiceProvider).cancel();
     _ticker?.cancel();
     _ticker = null;
+    _endsAt = null;
     final total = _durationFor(state.phase, ref.read(settingsProvider));
     state = state.copyWith(
       isRunning: false,
       timeLeft: total,
       totalSeconds: total,
+      isAlarmRinging: false,
     );
   }
 
   /// Jumps to the next phase without crediting the current one.
   void skip() {
+    ref.read(alarmServiceProvider).stop();
+    ref.read(notificationServiceProvider).cancel();
     _ticker?.cancel();
     _ticker = null;
+    _endsAt = null;
     _transition(credited: false);
   }
 
-  void _tick() {
-    if (state.timeLeft <= 1) {
-      _ticker?.cancel();
-      _ticker = null;
-      HapticFeedback.mediumImpact();
-      SystemSound.play(SystemSoundType.alert);
+  /// Suspends the in-app ticker and hands the alarm to the OS so it still fires
+  /// while the app is backgrounded or the screen is locked.
+  void handleBackground() {
+    final end = _endsAt;
+    if (!state.isRunning || end == null) return;
+    _ticker?.cancel();
+    _ticker = null;
+    final endingFocus = state.phase == TimerPhase.focus;
+    ref.read(notificationServiceProvider).schedule(
+          when: end,
+          title: (endingFocus ? 'notif.focusDone.title' : 'notif.breakDone.title')
+              .tr(),
+          body: (endingFocus ? 'notif.focusDone.body' : 'notif.breakDone.body')
+              .tr(),
+        );
+  }
+
+  /// Reconciles with the wall clock when the app returns to the foreground and
+  /// cancels the (now redundant) scheduled notification.
+  void handleForeground() {
+    ref.read(notificationServiceProvider).cancel();
+    if (!state.isRunning) return;
+    if (_remaining() <= 0) {
+      // Phase ended while backgrounded — the OS notification already alarmed.
+      _endsAt = null;
       _transition(credited: true);
     } else {
-      state = state.copyWith(timeLeft: state.timeLeft - 1);
+      state = state.copyWith(timeLeft: _remaining());
+      _ticker?.cancel();
+      _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
     }
   }
 
-  void _transition({required bool credited}) {
+  void _tick() {
+    final remaining = _remaining();
+    if (remaining <= 0) {
+      _ticker?.cancel();
+      _ticker = null;
+      _endsAt = null;
+      HapticFeedback.mediumImpact();
+      ref.read(alarmServiceProvider).play(onAutoStop: _clearAlarmRinging);
+      _transition(credited: true, alarmRinging: true);
+    } else if (remaining != state.timeLeft) {
+      state = state.copyWith(timeLeft: remaining);
+    }
+  }
+
+  /// Silences a ringing alarm without otherwise touching the timer — wired to
+  /// tapping the countdown ring while the alarm sounds.
+  void dismissAlarm() {
+    if (!state.isAlarmRinging) return;
+    ref.read(alarmServiceProvider).stop();
+    state = state.copyWith(isAlarmRinging: false);
+  }
+
+  /// Clears the ringing flag when the alarm stops itself via its safety timeout.
+  void _clearAlarmRinging() {
+    if (state.isAlarmRinging) {
+      state = state.copyWith(isAlarmRinging: false);
+    }
+  }
+
+  void _transition({required bool credited, bool alarmRinging = false}) {
     final settings = ref.read(settingsProvider);
     var completed = state.completedFocusSessions;
     TimerPhase next;
@@ -126,10 +209,14 @@ class TimerController extends Notifier<TimerState> {
       isRunning: settings.autoStart,
       completedFocusSessions: completed,
       longBreakInterval: settings.longBreakInterval,
+      isAlarmRinging: alarmRinging,
     );
 
     if (settings.autoStart) {
+      _endsAt = DateTime.now().add(Duration(seconds: total));
       _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    } else {
+      _endsAt = null;
     }
   }
 }

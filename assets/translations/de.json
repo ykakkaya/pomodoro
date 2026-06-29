@@ -10,6 +10,16 @@
     "shortBreak": "Kurze Pause",
     "longBreak": "Lange Pause"
   },
+  "notif": {
+    "focusDone": {
+      "title": "Fokus abgeschlossen!",
+      "body": "Gute Arbeit. Zeit für eine Pause."
+    },
+    "breakDone": {
+      "title": "Pause vorbei!",
+      "body": "Zeit, sich zu konzentrieren."
+    }
+  },
   "timer": {
     "start": "Fokus starten",
     "startBreak": "Pause starten",
@@ -25,7 +35,10 @@
     "addFirstTask": "Erste Aufgabe hinzufügen",
     "sessionComplete": "Sitzung abgeschlossen!",
     "breakComplete": "Pause vorbei!",
-    "timeToFocus": "Zeit für Fokus"
+    "timeToFocus": "Zeit für Fokus",
+    "tapToStop": "Zum Stoppen tippen",
+    "workingOn": "Aktuelle Aufgabe",
+    "upNextTask": "Als Nächstes"
   },
   "settings": {
     "title": "Einstellungen",
@@ -44,9 +57,7 @@
     "language": "Sprache",
     "languageDesc": "App-Sprache wählen",
     "autoStart": "Automatisch starten",
-    "autoStartDesc": "Nächste Sitzung automatisch starten",
-    "deepWorkMode": "Deep-Work-Modus",
-    "deepWorkDesc": "Premium-Funktionen aktiviert."
+    "autoStartDesc": "Nächste Sitzung automatisch starten"
   },
   "tasks": {
     "title": "Heutiger Fokus",

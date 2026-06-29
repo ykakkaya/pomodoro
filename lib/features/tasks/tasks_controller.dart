@@ -52,6 +52,9 @@ class TasksController extends Notifier<List<Task>> {
   }
 
   void remove(String id) {
+    if (ref.read(activeTaskIdProvider) == id) {
+      ref.read(activeTaskIdProvider.notifier).clear();
+    }
     _commit(state.where((t) => t.id != id).toList());
   }
 
@@ -64,28 +67,59 @@ class TasksController extends Notifier<List<Task>> {
     _commit(list);
   }
 
-  /// Logs a finished focus session against the first active task. When the
-  /// task reaches its estimate it is automatically marked complete.
+  /// Logs a finished focus session against the active task — the one the user
+  /// selected, or the first unfinished task as a fallback. When the task reaches
+  /// its estimate it is marked complete and the active selection is cleared so
+  /// the next unfinished task takes over automatically (sequential flow).
   void logPomodoro() {
-    final index = state.indexWhere((t) => !t.isCompleted);
+    final selectedId = ref.read(activeTaskIdProvider);
+    var index = -1;
+    if (selectedId != null) {
+      index = state.indexWhere((t) => t.id == selectedId && !t.isCompleted);
+    }
+    if (index == -1) {
+      index = state.indexWhere((t) => !t.isCompleted);
+    }
     if (index == -1) return;
     final t = state[index];
     final done = t.completedPomodoros + 1;
+    final isDone = done >= t.estimated;
     final next = [...state];
-    next[index] = t.copyWith(
-      completedPomodoros: done,
-      isCompleted: done >= t.estimated,
-    );
+    next[index] = t.copyWith(completedPomodoros: done, isCompleted: isDone);
     _commit(next);
+    if (isDone) {
+      ref.read(activeTaskIdProvider.notifier).clear();
+    }
   }
 }
 
 final tasksProvider =
     NotifierProvider<TasksController, List<Task>>(TasksController.new);
 
-/// The next task the user should work on (first not-completed task), or null.
-final nextTaskProvider = Provider<Task?>((ref) {
+/// Holds the id of the task the timer is currently working on. Null means
+/// "fall back to the first unfinished task", which keeps the app crediting
+/// tasks top-to-bottom until the user explicitly picks one.
+class ActiveTaskController extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void select(String id) => state = id;
+  void clear() => state = null;
+}
+
+final activeTaskIdProvider =
+    NotifierProvider<ActiveTaskController, String?>(ActiveTaskController.new);
+
+/// The task the timer credits and displays: the explicitly selected one while
+/// it is still unfinished, otherwise the first unfinished task in the list.
+final activeTaskProvider = Provider<Task?>((ref) {
+  final selectedId = ref.watch(activeTaskIdProvider);
   final tasks = ref.watch(tasksProvider);
+  if (selectedId != null) {
+    for (final t in tasks) {
+      if (t.id == selectedId && !t.isCompleted) return t;
+    }
+  }
   for (final t in tasks) {
     if (!t.isCompleted) return t;
   }
