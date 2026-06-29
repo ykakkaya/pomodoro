@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:upgrader/upgrader.dart';
 
 import 'core/theme/app_theme.dart';
 import 'features/pro/pro_controller.dart';
@@ -23,6 +24,23 @@ class MomentumApp extends ConsumerStatefulWidget {
 
 class _MomentumAppState extends ConsumerState<MomentumApp>
     with WidgetsBindingObserver {
+  /// Cached upgrader, rebuilt only when the app language changes so the update
+  /// dialog matches the user's selected locale (which may differ from the OS
+  /// locale) without re-triggering store lookups on every frame.
+  Upgrader? _upgrader;
+  String? _upgraderLanguage;
+
+  Upgrader _upgraderFor(String languageCode) {
+    if (_upgrader == null || _upgraderLanguage != languageCode) {
+      _upgraderLanguage = languageCode;
+      _upgrader = Upgrader(
+        messages: UpgraderMessages(code: languageCode),
+        durationUntilAlertAgain: const Duration(days: 3),
+      );
+    }
+    return _upgrader!;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -67,6 +85,13 @@ class _MomentumAppState extends ConsumerState<MomentumApp>
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
+      // Layer the store-update prompt below MaterialApp so it can present its
+      // dialog through go_router's root navigator.
+      builder: (context, child) => UpgradeAlert(
+        upgrader: _upgraderFor(context.locale.languageCode),
+        navigatorKey: rootNavigatorKey,
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 }

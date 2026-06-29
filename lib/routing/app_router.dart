@@ -6,12 +6,15 @@ import '../features/tasks/tasks_screen.dart';
 import '../features/timer/timer_screen.dart';
 import 'scaffold_with_nav.dart';
 
-final _rootKey = GlobalKey<NavigatorState>();
+/// Root navigator key. Exposed so widgets layered above the routed content
+/// (e.g. upgrader's `UpgradeAlert`) can present dialogs through the same
+/// navigator that go_router drives.
+final rootNavigatorKey = GlobalKey<NavigatorState>();
 
 /// Single app-wide [GoRouter]. The three tabs live in a
 /// [StatefulShellRoute.indexedStack] so each keeps its own navigation state.
 final appRouter = GoRouter(
-  navigatorKey: _rootKey,
+  navigatorKey: rootNavigatorKey,
   initialLocation: '/timer',
   routes: [
     StatefulShellRoute.indexedStack(
