@@ -25,14 +25,15 @@ class PrefsService {
   static const _kAutoStart = 'auto_start';
   static const _kTasks = 'tasks';
   static const _kPro = 'pro_unlocked';
+  static const _kOnboarding = 'onboarding_complete';
 
   Future<SettingsState> loadSettings() async {
     return SettingsState(
-      focusMinutes: await _prefs.getInt(_kFocus) ?? 25,
-      shortBreakMinutes: await _prefs.getInt(_kShort) ?? 5,
-      longBreakMinutes: await _prefs.getInt(_kLong) ?? 15,
+      focusMinutes: await _prefs.getInt(_kFocus) ?? 10,
+      shortBreakMinutes: await _prefs.getInt(_kShort) ?? 3,
+      longBreakMinutes: await _prefs.getInt(_kLong) ?? 10,
       longBreakInterval: await _prefs.getInt(_kInterval) ?? 4,
-      darkMode: await _prefs.getBool(_kDark) ?? false,
+      darkMode: await _prefs.getBool(_kDark) ?? true,
       accent: AppAccent.fromName(await _prefs.getString(_kAccent)),
       autoStart: await _prefs.getBool(_kAutoStart) ?? false,
     );
@@ -55,16 +56,23 @@ class PrefsService {
 
   Future<void> savePro(bool value) async => _prefs.setBool(_kPro, value);
 
+  /// Whether the user has completed (or skipped) the first-launch onboarding.
+  Future<bool> loadOnboardingComplete() async =>
+      await _prefs.getBool(_kOnboarding) ?? false;
+
+  Future<void> saveOnboardingComplete(bool value) async =>
+      _prefs.setBool(_kOnboarding, value);
+
   Future<List<Task>> loadTasks() async {
     final raw = await _prefs.getString(_kTasks);
-    if (raw == null || raw.isEmpty) return _seedTasks();
+    if (raw == null || raw.isEmpty) return const [];
     try {
       final list = jsonDecode(raw) as List<dynamic>;
       return list
           .map((e) => Task.fromJson(e as Map<String, dynamic>))
           .toList();
     } catch (_) {
-      return _seedTasks();
+      return const [];
     }
   }
 
@@ -72,17 +80,4 @@ class PrefsService {
     final raw = jsonEncode(tasks.map((t) => t.toJson()).toList());
     await _prefs.setString(_kTasks, raw);
   }
-
-  /// First-launch sample tasks mirroring the Stitch design content.
-  List<Task> _seedTasks() => [
-    Task(id: 't1', title: 'Kullanıcı personalarını araştır', estimated: 3),
-    Task(id: 't2', title: 'Tasarım sistemi denetimi', estimated: 5),
-    Task(
-      id: 't3',
-      title: 'Sabah günlük senkronizasyonu',
-      estimated: 1,
-      completedPomodoros: 1,
-      isCompleted: true,
-    ),
-  ];
 }

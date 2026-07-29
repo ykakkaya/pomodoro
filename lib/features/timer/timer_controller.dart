@@ -85,7 +85,9 @@ class TimerController extends Notifier<TimerState> {
 
   void pause() {
     ref.read(alarmServiceProvider).stop();
-    ref.read(notificationServiceProvider).cancel();
+    ref.read(notificationServiceProvider)
+      ..cancel()
+      ..cancelCountdown();
     _ticker?.cancel();
     _ticker = null;
     state = state.copyWith(
@@ -99,7 +101,9 @@ class TimerController extends Notifier<TimerState> {
   /// Restarts the current phase from the top.
   void reset() {
     ref.read(alarmServiceProvider).stop();
-    ref.read(notificationServiceProvider).cancel();
+    ref.read(notificationServiceProvider)
+      ..cancel()
+      ..cancelCountdown();
     _ticker?.cancel();
     _ticker = null;
     _endsAt = null;
@@ -115,7 +119,9 @@ class TimerController extends Notifier<TimerState> {
   /// Jumps to the next phase without crediting the current one.
   void skip() {
     ref.read(alarmServiceProvider).stop();
-    ref.read(notificationServiceProvider).cancel();
+    ref.read(notificationServiceProvider)
+      ..cancel()
+      ..cancelCountdown();
     _ticker?.cancel();
     _ticker = null;
     _endsAt = null;
@@ -123,26 +129,38 @@ class TimerController extends Notifier<TimerState> {
   }
 
   /// Suspends the in-app ticker and hands the alarm to the OS so it still fires
-  /// while the app is backgrounded or the screen is locked.
+  /// while the app is backgrounded or the screen is locked. Also surfaces a
+  /// persistent, silently-updating notification so the countdown stays visible
+  /// (Android's native chronometer keeps it ticking with no Dart code running).
   void handleBackground() {
     final end = _endsAt;
     if (!state.isRunning || end == null) return;
     _ticker?.cancel();
     _ticker = null;
     final endingFocus = state.phase == TimerPhase.focus;
-    ref.read(notificationServiceProvider).schedule(
-          when: end,
-          title: (endingFocus ? 'notif.focusDone.title' : 'notif.breakDone.title')
-              .tr(),
-          body: (endingFocus ? 'notif.focusDone.body' : 'notif.breakDone.body')
-              .tr(),
-        );
+    final notifications = ref.read(notificationServiceProvider);
+    notifications.schedule(
+      when: end,
+      title: (endingFocus ? 'notif.focusDone.title' : 'notif.breakDone.title')
+          .tr(),
+      body: (endingFocus ? 'notif.focusDone.body' : 'notif.breakDone.body')
+          .tr(),
+    );
+    notifications.showCountdown(end: end, title: _phaseTitle(state.phase));
   }
 
+  String _phaseTitle(TimerPhase phase) => switch (phase) {
+    TimerPhase.focus => 'phase.focus',
+    TimerPhase.shortBreak => 'phase.shortBreak',
+    TimerPhase.longBreak => 'phase.longBreak',
+  }.tr();
+
   /// Reconciles with the wall clock when the app returns to the foreground and
-  /// cancels the (now redundant) scheduled notification.
+  /// cancels the (now redundant) scheduled notification and countdown.
   void handleForeground() {
-    ref.read(notificationServiceProvider).cancel();
+    ref.read(notificationServiceProvider)
+      ..cancel()
+      ..cancelCountdown();
     if (!state.isRunning) return;
     if (_remaining() <= 0) {
       // Phase ended while backgrounded — the OS notification already alarmed.

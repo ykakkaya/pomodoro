@@ -26,6 +26,32 @@ class TimerScreen extends ConsumerWidget {
     return isFocus ? 'timer.resumeFocus' : 'timer.resumeBreak';
   }
 
+  Future<bool> _confirm(
+    BuildContext context, {
+    required String titleKey,
+    required String bodyKey,
+    required String actionKey,
+  }) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(titleKey.tr()),
+        content: Text(bodyKey.tr()),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text('timer.cancel'.tr()),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(actionKey.tr()),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
@@ -67,12 +93,7 @@ class TimerScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _SessionDots(
-                count: state.longBreakInterval,
-                filled: state.cyclePosition,
-              ),
               if (showActiveTask) ...[
-                const SizedBox(height: AppTheme.lg),
                 _ActiveTaskBanner(
                   title: activeTask.title,
                   pomodorosDone: activeTask.completedPomodoros,
@@ -108,7 +129,15 @@ class TimerScreen extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: controller.reset,
+                      onPressed: () async {
+                        final confirmed = await _confirm(
+                          context,
+                          titleKey: 'timer.resetConfirmTitle',
+                          bodyKey: 'timer.resetConfirmBody',
+                          actionKey: 'timer.reset',
+                        );
+                        if (confirmed) controller.reset();
+                      },
                       icon: const Icon(Icons.refresh, size: 20),
                       label: Text('timer.reset'.tr()),
                     ),
@@ -116,7 +145,15 @@ class TimerScreen extends ConsumerWidget {
                   const SizedBox(width: AppTheme.md),
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: controller.skip,
+                      onPressed: () async {
+                        final confirmed = await _confirm(
+                          context,
+                          titleKey: 'timer.skipConfirmTitle',
+                          bodyKey: 'timer.skipConfirmBody',
+                          actionKey: 'timer.skip',
+                        );
+                        if (confirmed) controller.skip();
+                      },
                       icon: const Icon(Icons.skip_next, size: 20),
                       label: Text('timer.skip'.tr()),
                     ),
@@ -217,33 +254,6 @@ class _ActiveTaskBanner extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _SessionDots extends StatelessWidget {
-  const _SessionDots({required this.count, required this.filled});
-
-  final int count;
-  final int filled;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (var i = 0; i < count; i++)
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: i < filled ? scheme.primary : scheme.outlineVariant,
-            ),
-          ),
-      ],
     );
   }
 }

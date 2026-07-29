@@ -1,5 +1,16 @@
 {
   "appName": "Nova Pomodoro",
+  "onboarding": {
+    "page1Title": "Deinen Fokus timen",
+    "page1Body": "Arbeite mit der Pomodoro-Technik und bleib mit kurzen Pausen energiegeladen.",
+    "page2Title": "Aufgaben planen",
+    "page2Body": "Füge Aufgaben hinzu und lege fest, wie viele Pomodoros jede benötigt.",
+    "page3Title": "Ganz nach deinem Geschmack",
+    "page3Body": "Passe Zeiten, Farbe und Sprache genau so an, wie du es magst.",
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "getStarted": "Loslegen"
+  },
   "nav": {
     "timer": "Timer",
     "tasks": "Aufgaben",
@@ -38,7 +49,12 @@
     "timeToFocus": "Zeit für Fokus",
     "tapToStop": "Zum Stoppen tippen",
     "workingOn": "Aktuelle Aufgabe",
-    "upNextTask": "Als Nächstes"
+    "upNextTask": "Als Nächstes",
+    "resetConfirmTitle": "Timer zurücksetzen",
+    "resetConfirmBody": "Der Timer wird zurückgesetzt und der Fortschritt geht verloren. Bist du sicher?",
+    "skipConfirmTitle": "Sitzung überspringen",
+    "skipConfirmBody": "Diese Sitzung wird übersprungen. Möchtest du fortfahren?",
+    "cancel": "Abbrechen"
   },
   "settings": {
     "title": "Einstellungen",

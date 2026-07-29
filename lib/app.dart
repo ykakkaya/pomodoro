@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:upgrader/upgrader.dart';
 
 import 'core/theme/app_theme.dart';
+import 'features/onboarding/onboarding_controller.dart';
+import 'features/onboarding/onboarding_screen.dart';
 import 'features/pro/pro_controller.dart';
 import 'features/settings/settings_controller.dart';
 import 'features/timer/timer_controller.dart';
@@ -71,6 +73,7 @@ class _MomentumAppState extends ConsumerState<MomentumApp>
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
+    final onboardingComplete = ref.watch(onboardingProvider);
     // Keep the Pro controller alive for the app's lifetime so its store
     // purchase-stream subscription catches async/restored purchases.
     ref.watch(proProvider.select((s) => s.isPro));
@@ -86,11 +89,15 @@ class _MomentumAppState extends ConsumerState<MomentumApp>
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       // Layer the store-update prompt below MaterialApp so it can present its
-      // dialog through go_router's root navigator.
+      // dialog through go_router's root navigator. Onboarding is shown in
+      // place of the routed content (rather than as a go_router route) until
+      // completed, so it shares the same theme/localization for free.
       builder: (context, child) => UpgradeAlert(
         upgrader: _upgraderFor(context.locale.languageCode),
         navigatorKey: rootNavigatorKey,
-        child: child ?? const SizedBox.shrink(),
+        child: onboardingComplete
+            ? (child ?? const SizedBox.shrink())
+            : const OnboardingScreen(),
       ),
     );
   }

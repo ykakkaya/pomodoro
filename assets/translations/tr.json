@@ -1,5 +1,16 @@
 {
   "appName": "Nova Pomodoro",
+  "onboarding": {
+    "page1Title": "Odağını Zamanla",
+    "page1Body": "Pomodoro tekniğiyle çalış, kısa molalarla enerjini koru.",
+    "page2Title": "Görevlerini Planla",
+    "page2Body": "Görevlerini ekle, her birine kaç pomodoro ayıracağını belirle.",
+    "page3Title": "Kendine Göre Özelleştir",
+    "page3Body": "Süreleri, rengi ve dili istediğin gibi ayarla.",
+    "skip": "Atla",
+    "next": "Devam",
+    "getStarted": "Başla"
+  },
   "nav": {
     "timer": "Zamanlayıcı",
     "tasks": "Görevler",
@@ -38,7 +49,12 @@
     "timeToFocus": "Odaklanma zamanı",
     "tapToStop": "Durdurmak için dokun",
     "workingOn": "Şu an çalışılan",
-    "upNextTask": "Sıradaki"
+    "upNextTask": "Sıradaki",
+    "resetConfirmTitle": "Sayacı Sıfırla",
+    "resetConfirmBody": "Zamanlayıcı sıfırlanacak ve ilerleme kaybolacak. Emin misin?",
+    "skipConfirmTitle": "Oturumu Atla",
+    "skipConfirmBody": "Bu oturum atlanacak. Devam etmek istiyor musun?",
+    "cancel": "İptal"
   },
   "settings": {
     "title": "Ayarlar",

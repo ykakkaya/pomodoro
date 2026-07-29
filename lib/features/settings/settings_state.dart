@@ -6,11 +6,11 @@ import '../../core/theme/app_accent.dart';
 @immutable
 class SettingsState {
   const SettingsState({
-    this.focusMinutes = 25,
-    this.shortBreakMinutes = 5,
-    this.longBreakMinutes = 15,
+    this.focusMinutes = 10,
+    this.shortBreakMinutes = 3,
+    this.longBreakMinutes = 10,
     this.longBreakInterval = 4,
-    this.darkMode = false,
+    this.darkMode = true,
     this.accent = AppAccent.purple,
     this.autoStart = false,
   });

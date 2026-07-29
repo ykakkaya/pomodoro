@@ -1,5 +1,16 @@
 {
   "appName": "Nova Pomodoro",
+  "onboarding": {
+    "page1Title": "Chronométrez votre concentration",
+    "page1Body": "Travaillez avec la technique Pomodoro et restez énergique grâce à de courtes pauses.",
+    "page2Title": "Planifiez vos tâches",
+    "page2Body": "Ajoutez vos tâches et définissez le nombre de pomodoros nécessaires pour chacune.",
+    "page3Title": "Personnalisez l'application",
+    "page3Body": "Ajustez les durées, la couleur et la langue comme vous le souhaitez.",
+    "skip": "Passer",
+    "next": "Suivant",
+    "getStarted": "Commencer"
+  },
   "nav": {
     "timer": "Minuteur",
     "tasks": "Tâches",
@@ -38,7 +49,12 @@
     "timeToFocus": "C'est l'heure de se concentrer",
     "tapToStop": "Touchez pour arrêter",
     "workingOn": "En cours",
-    "upNextTask": "À suivre"
+    "upNextTask": "À suivre",
+    "resetConfirmTitle": "Réinitialiser le minuteur",
+    "resetConfirmBody": "Le minuteur sera réinitialisé et la progression sera perdue. Êtes-vous sûr ?",
+    "skipConfirmTitle": "Passer la session",
+    "skipConfirmBody": "Cette session sera passée. Voulez-vous continuer ?",
+    "cancel": "Annuler"
   },
   "settings": {
     "title": "Réglages",

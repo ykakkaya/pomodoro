@@ -33,3 +33,10 @@ final purchaseServiceProvider = Provider<PurchaseService>(
 final initialProProvider = Provider<bool>(
   (ref) => throw UnimplementedError('initialProProvider must be overridden'),
 );
+
+/// Whether onboarding was already completed (or skipped), read from disk
+/// before the app starts. Overridden in `main()`.
+final initialOnboardingCompleteProvider = Provider<bool>(
+  (ref) =>
+      throw UnimplementedError('initialOnboardingCompleteProvider must be overridden'),
+);

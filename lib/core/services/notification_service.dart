@@ -19,6 +19,9 @@ class NotificationService {
   static const _alarmId = 1001;
   static const _channelId = 'pomodoro_alarm';
 
+  static const _countdownId = 1002;
+  static const _countdownChannelId = 'pomodoro_countdown';
+
   /// FLAG_INSISTENT — keeps the notification sound looping until the user
   /// dismisses it, so it behaves like a real alarm.
   static final Int32List _insistent = Int32List.fromList(<int>[4]);
@@ -54,6 +57,20 @@ class NotificationService {
       );
       await android13.requestNotificationsPermission();
       await android13.requestExactAlarmsPermission();
+
+      // Separate, silent/low-importance channel: shows the live remaining
+      // time in the notification tray while the app is backgrounded, without
+      // interrupting the user the way the alarm channel does.
+      await android13.createNotificationChannel(
+        const AndroidNotificationChannel(
+          _countdownChannelId,
+          'Pomodoro Countdown',
+          description: 'Shows the remaining time while the app is backgrounded.',
+          importance: Importance.low,
+          playSound: false,
+          enableVibration: false,
+        ),
+      );
     }
 
     _ready = true;
@@ -102,6 +119,50 @@ class NotificationService {
   Future<void> cancel() async {
     if (!_ready) return;
     await _plugin.cancel(id: _alarmId);
+  }
+
+  /// Shows (or updates) a persistent, silent notification that displays a
+  /// live-ticking countdown to [end] using Android's native chronometer —
+  /// the OS renders and updates the remaining time itself, no periodic Dart
+  /// code needs to run in the background. iOS has no equivalent primitive for
+  /// a self-updating notification, so this is a no-op there.
+  Future<void> showCountdown({
+    required DateTime end,
+    required String title,
+  }) async {
+    if (!_ready) return;
+
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _countdownChannelId,
+        'Pomodoro Countdown',
+        channelDescription:
+            'Shows the remaining time while the app is backgrounded.',
+        importance: Importance.low,
+        priority: Priority.low,
+        ongoing: true,
+        autoCancel: false,
+        showWhen: true,
+        when: end.millisecondsSinceEpoch,
+        usesChronometer: true,
+        chronometerCountDown: true,
+        playSound: false,
+        enableVibration: false,
+        category: AndroidNotificationCategory.progress,
+      ),
+    );
+
+    await _plugin.show(
+      id: _countdownId,
+      title: title,
+      body: null,
+      notificationDetails: details,
+    );
+  }
+
+  Future<void> cancelCountdown() async {
+    if (!_ready) return;
+    await _plugin.cancel(id: _countdownId);
   }
 }
 
