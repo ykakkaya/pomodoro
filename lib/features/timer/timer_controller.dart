@@ -17,6 +17,10 @@ import 'timer_state.dart';
 /// while the timer is idle, the current phase is re-synced. Finishing a focus
 /// session logs a pomodoro against the active task.
 class TimerController extends Notifier<TimerState> {
+  /// How long after a phase ended returning to the app still counts as
+  /// "arriving at the alarm", and so still rings in-app.
+  static const _lateAlarmWindow = Duration(minutes: 1);
+
   Timer? _ticker;
 
   /// Wall-clock instant the running phase ends. Used to stay accurate across
@@ -183,9 +187,19 @@ class TimerController extends Notifier<TimerState> {
       ..cancelCountdown();
     if (!state.isRunning) return;
     if (_remaining() <= 0) {
-      // Phase ended while backgrounded — the OS notification already alarmed.
+      // Phase ended while backgrounded — the OS notification already alarmed,
+      // and the cancel above just silenced it. Take over in-app when the user
+      // is coming back right as it ended, so the cue is never lost if the
+      // system suppressed the notification (permission revoked, OEM battery
+      // manager, Do Not Disturb). Returning long after the fact stays silent.
+      final endedAgo = DateTime.now().difference(_endsAt ?? DateTime.now());
+      final justEnded = endedAgo < _lateAlarmWindow;
       _endsAt = null;
-      _transition(credited: true);
+      if (justEnded) {
+        HapticFeedback.mediumImpact();
+        ref.read(alarmServiceProvider).play(onAutoStop: _clearAlarmRinging);
+      }
+      _transition(credited: true, alarmRinging: justEnded);
     } else {
       state = state.copyWith(timeLeft: _remaining());
       _ticker?.cancel();

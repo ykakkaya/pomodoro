@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:upgrader/upgrader.dart';
 
+import 'core/services/notification_service.dart';
 import 'core/theme/app_theme.dart';
 import 'features/onboarding/onboarding_controller.dart';
 import 'features/onboarding/onboarding_screen.dart';
@@ -47,6 +50,13 @@ class _MomentumAppState extends ConsumerState<MomentumApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // Requested here rather than during startup: each request blocks until the
+    // user answers the system prompt, so asking before the first frame would
+    // hang the app on a blank screen behind the dialog.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(ref.read(notificationServiceProvider).requestPermissions());
+    });
   }
 
   @override
