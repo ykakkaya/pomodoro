@@ -1,5 +1,4 @@
-import 'dart:typed_data';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
@@ -27,6 +26,11 @@ class NotificationService {
   static final Int32List _insistent = Int32List.fromList(<int>[4]);
 
   bool _ready = false;
+  // Android can revoke exact-alarm access independently from notification
+  // permission. Keep the last known result so scheduling the timer does not
+  // need to wait for another platform round trip right when the user locks
+  // their phone.
+  bool _canScheduleExactAlarms = true;
 
   Future<void> init() async {
     tz.initializeTimeZones();
@@ -41,8 +45,10 @@ class NotificationService {
       settings: const InitializationSettings(android: android, iOS: darwin),
     );
 
-    final android13 = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final android13 = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (android13 != null) {
       await android13.createNotificationChannel(
         const AndroidNotificationChannel(
@@ -57,6 +63,8 @@ class NotificationService {
       );
       await android13.requestNotificationsPermission();
       await android13.requestExactAlarmsPermission();
+      _canScheduleExactAlarms =
+          await android13.canScheduleExactNotifications() ?? true;
 
       // Separate, silent/low-importance channel: shows the live remaining
       // time in the notification tray while the app is backgrounded, without
@@ -65,7 +73,8 @@ class NotificationService {
         const AndroidNotificationChannel(
           _countdownChannelId,
           'Pomodoro Countdown',
-          description: 'Shows the remaining time while the app is backgrounded.',
+          description:
+              'Shows the remaining time while the app is backgrounded.',
           importance: Importance.low,
           playSound: false,
           enableVibration: false,
@@ -106,14 +115,42 @@ class NotificationService {
       ),
     );
 
-    await _plugin.zonedSchedule(
-      id: _alarmId,
-      title: title,
-      body: body,
-      scheduledDate: tz.TZDateTime.from(when, tz.local),
-      notificationDetails: details,
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-    );
+    final scheduledDate = tz.TZDateTime.from(when, tz.local);
+    final preferredMode = _canScheduleExactAlarms
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+
+    try {
+      await _plugin.zonedSchedule(
+        id: _alarmId,
+        title: title,
+        body: body,
+        scheduledDate: scheduledDate,
+        notificationDetails: details,
+        androidScheduleMode: preferredMode,
+      );
+    } catch (error) {
+      // A user can revoke exact-alarm access while the app is open. Do not
+      // lose the end notification in that case: Android can still deliver an
+      // inexact alarm while idle, only its timing may be slightly delayed.
+      if (preferredMode == AndroidScheduleMode.exactAllowWhileIdle) {
+        _canScheduleExactAlarms = false;
+        try {
+          await _plugin.zonedSchedule(
+            id: _alarmId,
+            title: title,
+            body: body,
+            scheduledDate: scheduledDate,
+            notificationDetails: details,
+            androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          );
+        } catch (fallbackError) {
+          debugPrint('Unable to schedule timer notification: $fallbackError');
+        }
+      } else {
+        debugPrint('Unable to schedule timer notification: $error');
+      }
+    }
   }
 
   Future<void> cancel() async {

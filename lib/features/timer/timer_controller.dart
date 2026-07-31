@@ -79,6 +79,7 @@ class TimerController extends Notifier<TimerState> {
     ref.read(alarmServiceProvider).stop();
     _endsAt = DateTime.now().add(Duration(seconds: state.timeLeft));
     state = state.copyWith(isRunning: true, isAlarmRinging: false);
+    _scheduleEndAlarm(_endsAt!);
     _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
@@ -137,16 +138,35 @@ class TimerController extends Notifier<TimerState> {
     if (!state.isRunning || end == null) return;
     _ticker?.cancel();
     _ticker = null;
-    final endingFocus = state.phase == TimerPhase.focus;
     final notifications = ref.read(notificationServiceProvider);
-    notifications.schedule(
-      when: end,
-      title: (endingFocus ? 'notif.focusDone.title' : 'notif.breakDone.title')
-          .tr(),
-      body: (endingFocus ? 'notif.focusDone.body' : 'notif.breakDone.body')
-          .tr(),
+    // Re-submit the same notification id as a safeguard. The alarm is already
+    // registered in [start], which is what makes an immediate screen lock safe.
+    _scheduleEndAlarm(end);
+    unawaited(
+      notifications.showCountdown(end: end, title: _phaseTitle(state.phase)),
     );
-    notifications.showCountdown(end: end, title: _phaseTitle(state.phase));
+  }
+
+  /// Registers the operating-system alarm as soon as a phase begins. Waiting
+  /// for a lifecycle callback here is unreliable: Android may suspend Flutter
+  /// before an async callback started during screen lock reaches the platform.
+  void _scheduleEndAlarm(DateTime end) {
+    final endingFocus = state.phase == TimerPhase.focus;
+    unawaited(
+      ref
+          .read(notificationServiceProvider)
+          .schedule(
+            when: end,
+            title:
+                (endingFocus
+                        ? 'notif.focusDone.title'
+                        : 'notif.breakDone.title')
+                    .tr(),
+            body:
+                (endingFocus ? 'notif.focusDone.body' : 'notif.breakDone.body')
+                    .tr(),
+          ),
+    );
   }
 
   String _phaseTitle(TimerPhase phase) => switch (phase) {
@@ -179,6 +199,9 @@ class TimerController extends Notifier<TimerState> {
       _ticker?.cancel();
       _ticker = null;
       _endsAt = null;
+      final notifications = ref.read(notificationServiceProvider);
+      unawaited(notifications.cancel());
+      unawaited(notifications.cancelCountdown());
       HapticFeedback.mediumImpact();
       ref.read(alarmServiceProvider).play(onAutoStop: _clearAlarmRinging);
       _transition(credited: true, alarmRinging: true);
@@ -232,6 +255,7 @@ class TimerController extends Notifier<TimerState> {
 
     if (settings.autoStart) {
       _endsAt = DateTime.now().add(Duration(seconds: total));
+      _scheduleEndAlarm(_endsAt!);
       _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
     } else {
       _endsAt = null;
@@ -239,5 +263,6 @@ class TimerController extends Notifier<TimerState> {
   }
 }
 
-final timerProvider =
-    NotifierProvider<TimerController, TimerState>(TimerController.new);
+final timerProvider = NotifierProvider<TimerController, TimerState>(
+  TimerController.new,
+);
