@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__stitch__get_screen",
+      "Bash(flutter --version)",
+      "Bash(dart --version)",
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__query-docs",
+      "Bash(flutter pub *)",
+      "Bash(flutter analyze *)",
+      "Bash(flutter test *)",
+      "Bash(cd \"/Users/yakupakkaya/.claude/projects/-Users-yakupakkaya-Desktop-ykakkaya-proje-pomodoro/memory/\")",
+      "Bash(cat MEMORY.md)",
+      "Bash(adb devices *)",
+      "Bash(adb shell *)",
+      "Bash(python3 -c \"import json;print\\(json.dumps\\(json.load\\(open\\('assets/translations/tr.json'\\)\\).get\\('tasks',{}\\),ensure_ascii=False,indent=2\\)\\)\")"
+    ]
+  }
+}
