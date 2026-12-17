@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
@@ -124,7 +124,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         const SizedBox(height: AppTheme.sm),
                         Padding(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: AppTheme.md),
+                            horizontal: AppTheme.md,
+                          ),
                           child: Text(
                             page.bodyKey.tr(),
                             textAlign: TextAlign.center,
@@ -151,7 +152,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         color: i == _page
                             ? scheme.primary
                             : scheme.outlineVariant,
-                        borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusFull,
+                        ),
                       ),
                     ),
                 ],

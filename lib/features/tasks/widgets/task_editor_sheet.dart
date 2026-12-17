@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../task_model.dart';
@@ -26,10 +26,7 @@ class TaskEditorSheet extends StatefulWidget {
 
   final Task? task;
 
-  static Future<TaskEditorResult?> show(
-    BuildContext context, {
-    Task? task,
-  }) {
+  static Future<TaskEditorResult?> show(BuildContext context, {Task? task}) {
     return showModalBottomSheet<TaskEditorResult>(
       context: context,
       isScrollControlled: true,
@@ -43,8 +40,9 @@ class TaskEditorSheet extends StatefulWidget {
 }
 
 class _TaskEditorSheetState extends State<TaskEditorSheet> {
-  late final TextEditingController _controller =
-      TextEditingController(text: widget.task?.title ?? '');
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.task?.title ?? '',
+  );
   late int _estimated = widget.task?.estimated ?? 1;
 
   @override
@@ -56,8 +54,7 @@ class _TaskEditorSheetState extends State<TaskEditorSheet> {
   void _submit() {
     final title = _controller.text.trim();
     if (title.isEmpty) return;
-    Navigator.of(context)
-        .pop(TaskSaved(title: title, estimated: _estimated));
+    Navigator.of(context).pop(TaskSaved(title: title, estimated: _estimated));
   }
 
   Future<void> _confirmDelete() async {
@@ -135,8 +132,10 @@ class _TaskEditorSheetState extends State<TaskEditorSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('tasks.estimatedPomodoros'.tr(),
-                  style: Theme.of(context).textTheme.bodyLarge),
+              Text(
+                'tasks.estimatedPomodoros'.tr(),
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
               Row(
                 children: [
                   IconButton.filledTonal(

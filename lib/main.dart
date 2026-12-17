@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
@@ -9,6 +9,7 @@ import 'core/providers.dart';
 import 'core/services/notification_service.dart';
 import 'core/services/prefs_service.dart';
 import 'features/settings/settings_state.dart';
+import 'features/stats/focus_session.dart';
 import 'features/tasks/task_model.dart';
 
 Future<void> main() async {
@@ -31,6 +32,8 @@ Future<void> main() async {
   List<Task> initialTasks;
   bool initialPro;
   bool initialOnboardingComplete;
+  String? initialActiveTaskId;
+  List<FocusSession> initialSessions;
   try {
     initialSettings = await prefs.loadSettings();
   } catch (_) {
@@ -50,6 +53,16 @@ Future<void> main() async {
     initialOnboardingComplete = await prefs.loadOnboardingComplete();
   } catch (_) {
     initialOnboardingComplete = false;
+  }
+  try {
+    initialActiveTaskId = await prefs.loadActiveTaskId();
+  } catch (_) {
+    initialActiveTaskId = null;
+  }
+  try {
+    initialSessions = await prefs.loadSessions();
+  } catch (_) {
+    initialSessions = const [];
   }
 
   // Set up the local-notification alarm (fires when the app is backgrounded).
@@ -80,7 +93,10 @@ Future<void> main() async {
           initialTasksProvider.overrideWithValue(initialTasks),
           initialProProvider.overrideWithValue(initialPro),
           initialOnboardingCompleteProvider.overrideWithValue(
-              initialOnboardingComplete),
+            initialOnboardingComplete,
+          ),
+          initialActiveTaskIdProvider.overrideWithValue(initialActiveTaskId),
+          initialSessionsProvider.overrideWithValue(initialSessions),
           notificationServiceProvider.overrideWithValue(notifications),
         ],
         child: const MomentumApp(),

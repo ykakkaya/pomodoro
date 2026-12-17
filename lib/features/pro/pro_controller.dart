@@ -34,7 +34,9 @@ class ProController extends Notifier<ProState> {
     final service = ref.read(purchaseServiceProvider);
     _sub = service.purchaseStream.listen(
       _onPurchaseUpdates,
-      onError: (_) {/* keep current state; surfaced via UI elsewhere */},
+      onError: (_) {
+        /* keep current state; surfaced via UI elsewhere */
+      },
     );
     ref.onDispose(() => _sub?.cancel());
 
@@ -138,5 +140,6 @@ class ProController extends Notifier<ProState> {
   }
 }
 
-final proProvider =
-    NotifierProvider<ProController, ProState>(ProController.new);
+final proProvider = NotifierProvider<ProController, ProState>(
+  ProController.new,
+);

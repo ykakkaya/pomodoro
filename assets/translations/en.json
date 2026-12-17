@@ -14,7 +14,8 @@
   "nav": {
     "timer": "Timer",
     "tasks": "Tasks",
-    "settings": "Settings"
+    "settings": "Settings",
+    "stats": "Stats"
   },
   "phase": {
     "focus": "Focus",
@@ -73,7 +74,13 @@
     "language": "Language",
     "languageDesc": "Choose the app language",
     "autoStart": "Auto Start",
-    "autoStartDesc": "Automatically start the next session"
+    "autoStartDesc": "Automatically start the next session",
+    "goal": "Goal",
+    "dailyGoal": "Daily Goal",
+    "dailyGoalDesc": "Pomodoros per day to keep your streak",
+    "focusSound": "Focus Sound",
+    "focusSoundDesc": "Plays during focus, keeps going when the screen is locked",
+    "volume": "Volume"
   },
   "tasks": {
     "title": "Today's Focus",
@@ -114,5 +121,44 @@
     "en": "English",
     "de": "German",
     "fr": "French"
+  },
+  "live": {
+    "ready": "Ready",
+    "paused": "Paused"
+  },
+  "sound": {
+    "none": "Off",
+    "white": "White noise",
+    "pink": "Pink noise",
+    "brown": "Brown noise",
+    "waves": "Waves"
+  },
+  "stats": {
+    "title": "Statistics",
+    "subtitle": "Keep track of your focus habit.",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "goalProgress": "{} / {} pomodoros",
+    "goalMet": "Today's goal reached!",
+    "goalLeft": "{} more pomodoros to reach your goal",
+    "streak": "Streak",
+    "bestStreak": "Best streak",
+    "days": {
+      "zero": "{} days",
+      "one": "{} day",
+      "other": "{} days"
+    },
+    "focusTime": "Focus time",
+    "last7": "Last 7 days",
+    "allTime": "All time",
+    "pomodoros": "Pomodoros",
+    "byTask": "By Task",
+    "noTask": "No task",
+    "deletedTask": "Deleted task",
+    "history": "History",
+    "emptyTitle": "No sessions yet",
+    "emptyBody": "Your statistics will show up here once you finish your first focus session.",
+    "durationHm": "{}h {}m",
+    "durationM": "{} min"
   }
 }

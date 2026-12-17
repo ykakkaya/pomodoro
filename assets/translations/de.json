@@ -14,7 +14,8 @@
   "nav": {
     "timer": "Timer",
     "tasks": "Aufgaben",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "stats": "Statistik"
   },
   "phase": {
     "focus": "Fokus",
@@ -73,7 +74,13 @@
     "language": "Sprache",
     "languageDesc": "App-Sprache wählen",
     "autoStart": "Automatisch starten",
-    "autoStartDesc": "Nächste Sitzung automatisch starten"
+    "autoStartDesc": "Nächste Sitzung automatisch starten",
+    "goal": "Ziel",
+    "dailyGoal": "Tagesziel",
+    "dailyGoalDesc": "Pomodoros pro Tag, um deine Serie zu halten",
+    "focusSound": "Fokus-Klang",
+    "focusSoundDesc": "Läuft während des Fokus, auch bei gesperrtem Bildschirm",
+    "volume": "Lautstärke"
   },
   "tasks": {
     "title": "Heutiger Fokus",
@@ -114,5 +121,44 @@
     "en": "Englisch",
     "de": "Deutsch",
     "fr": "Französisch"
+  },
+  "live": {
+    "ready": "Bereit",
+    "paused": "Pausiert"
+  },
+  "sound": {
+    "none": "Aus",
+    "white": "Weißes Rauschen",
+    "pink": "Rosa Rauschen",
+    "brown": "Braunes Rauschen",
+    "waves": "Wellen"
+  },
+  "stats": {
+    "title": "Statistiken",
+    "subtitle": "Behalte deine Fokus-Gewohnheit im Blick.",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "goalProgress": "{} / {} Pomodoros",
+    "goalMet": "Tagesziel erreicht!",
+    "goalLeft": "Noch {} Pomodoros bis zum Ziel",
+    "streak": "Serie",
+    "bestStreak": "Beste Serie",
+    "days": {
+      "zero": "{} Tage",
+      "one": "{} Tag",
+      "other": "{} Tage"
+    },
+    "focusTime": "Fokuszeit",
+    "last7": "Letzte 7 Tage",
+    "allTime": "Gesamt",
+    "pomodoros": "Pomodoros",
+    "byTask": "Nach Aufgabe",
+    "noTask": "Ohne Aufgabe",
+    "deletedTask": "Gelöschte Aufgabe",
+    "history": "Verlauf",
+    "emptyTitle": "Noch keine Einträge",
+    "emptyBody": "Sobald du deine erste Fokus-Sitzung abschließt, erscheinen hier deine Statistiken.",
+    "durationHm": "{} Std. {} Min.",
+    "durationM": "{} Min."
   }
 }

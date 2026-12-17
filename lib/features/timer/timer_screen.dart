@@ -1,9 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_bar_title.dart';
+import '../settings/focus_sound.dart';
+import '../settings/settings_controller.dart';
+import '../settings/widgets/focus_sound_picker.dart';
+import '../stats/stats_controller.dart';
 import '../tasks/tasks_controller.dart';
 import 'timer_controller.dart';
 import 'timer_state.dart';
@@ -60,28 +65,26 @@ class TimerScreen extends ConsumerWidget {
     final activeTask = ref.watch(activeTaskProvider);
     final showActiveTask =
         state.phase == TimerPhase.focus && activeTask != null;
+    final focusSound = ref.watch(settingsProvider.select((s) => s.focusSound));
 
     return Scaffold(
       appBar: AppBar(
         titleSpacing: AppTheme.lg,
-        title: Row(
-          children: [
-            Icon(Icons.timer_outlined, color: scheme.primary),
-            const SizedBox(width: AppTheme.sm),
-            Text(
-              'appName'.tr(),
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                color: scheme.primary,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
+        title: const AppBarTitle(),
         actions: [
           IconButton(
+            tooltip: 'settings.focusSound'.tr(),
+            onPressed: () => showFocusSoundSheet(context),
+            icon: Icon(
+              focusSoundIcon(focusSound),
+              color: focusSound == FocusSound.none
+                  ? scheme.onSurfaceVariant
+                  : scheme.primary,
+            ),
+          ),
+          IconButton(
             onPressed: () => context.go('/settings'),
-            icon: Icon(Icons.settings_outlined,
-                color: scheme.onSurfaceVariant),
+            icon: Icon(Icons.settings_outlined, color: scheme.onSurfaceVariant),
           ),
           const SizedBox(width: AppTheme.sm),
         ],
@@ -89,7 +92,11 @@ class TimerScreen extends ConsumerWidget {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
-              AppTheme.lg, AppTheme.lg, AppTheme.lg, AppTheme.xxl),
+            AppTheme.lg,
+            AppTheme.lg,
+            AppTheme.lg,
+            AppTheme.xxl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -101,7 +108,9 @@ class TimerScreen extends ConsumerWidget {
                   running: state.isRunning,
                 ),
               ],
-              const SizedBox(height: AppTheme.xl),
+              const SizedBox(height: AppTheme.md),
+              const Center(child: _TodayGoalChip()),
+              const SizedBox(height: AppTheme.lg),
               Center(
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -187,6 +196,61 @@ class TimerScreen extends ConsumerWidget {
   }
 }
 
+/// Today's pomodoros against the daily goal, plus the streak. Opens the
+/// statistics tab.
+class _TodayGoalChip extends ConsumerWidget {
+  const _TodayGoalChip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = Theme.of(context).colorScheme;
+    final summary = ref.watch(statsSummaryProvider);
+    final met = summary.todayGoalMet;
+    final labelStyle = Theme.of(context).textTheme.labelLarge;
+    return Material(
+      color: met
+          ? scheme.primaryContainer
+          : scheme.surfaceContainerHighest.withValues(alpha: 0.6),
+      borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+        onTap: () => context.go('/stats'),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppTheme.md,
+            vertical: 6,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                met ? Icons.check_circle : Icons.flag_outlined,
+                size: 16,
+                color: scheme.primary,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                '${'stats.today'.tr()} ${summary.today.count}/${summary.dailyGoal}',
+                style: labelStyle,
+              ),
+              if (summary.currentStreak > 0) ...[
+                const SizedBox(width: AppTheme.sm),
+                const Icon(
+                  Icons.local_fire_department,
+                  size: 16,
+                  color: Color(0xFFF97316),
+                ),
+                const SizedBox(width: 2),
+                Text('${summary.currentStreak}', style: labelStyle),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Shows which task the current focus session belongs to, right above the ring.
 class _ActiveTaskBanner extends StatelessWidget {
   const _ActiveTaskBanner({
@@ -206,7 +270,9 @@ class _ActiveTaskBanner extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(
-          horizontal: AppTheme.md, vertical: AppTheme.sm),
+        horizontal: AppTheme.md,
+        vertical: AppTheme.sm,
+      ),
       decoration: BoxDecoration(
         color: scheme.primaryContainer.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(AppTheme.radiusXl),
@@ -228,29 +294,31 @@ class _ActiveTaskBanner extends StatelessWidget {
                 Text(
                   (running ? 'timer.workingOn' : 'timer.upNextTask').tr(),
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: scheme.primary,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.5,
-                      ),
+                    color: scheme.primary,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.5,
+                  ),
                 ),
                 Text(
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: scheme.onSurface,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    color: scheme.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),
           ),
           const SizedBox(width: AppTheme.sm),
           Text(
-            'tasks.pomodoroCount'.tr(args: ['$pomodorosDone', '$pomodorosTotal']),
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
+            'tasks.pomodoroCount'.tr(
+              args: ['$pomodorosDone', '$pomodorosTotal'],
+            ),
+            style: Theme.of(
+              context,
+            ).textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],
       ),

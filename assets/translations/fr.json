@@ -14,7 +14,8 @@
   "nav": {
     "timer": "Minuteur",
     "tasks": "Tâches",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "stats": "Stats"
   },
   "phase": {
     "focus": "Concentration",
@@ -73,7 +74,13 @@
     "language": "Langue",
     "languageDesc": "Choisissez la langue de l'application",
     "autoStart": "Démarrage automatique",
-    "autoStartDesc": "Démarrer automatiquement la session suivante"
+    "autoStartDesc": "Démarrer automatiquement la session suivante",
+    "goal": "Objectif",
+    "dailyGoal": "Objectif quotidien",
+    "dailyGoalDesc": "Pomodoros par jour pour garder ta série",
+    "focusSound": "Son de concentration",
+    "focusSoundDesc": "Joue pendant la concentration, même écran verrouillé",
+    "volume": "Volume"
   },
   "tasks": {
     "title": "Concentration du jour",
@@ -114,5 +121,44 @@
     "en": "Anglais",
     "de": "Allemand",
     "fr": "Français"
+  },
+  "live": {
+    "ready": "Prêt",
+    "paused": "En pause"
+  },
+  "sound": {
+    "none": "Désactivé",
+    "white": "Bruit blanc",
+    "pink": "Bruit rose",
+    "brown": "Bruit brun",
+    "waves": "Vagues"
+  },
+  "stats": {
+    "title": "Statistiques",
+    "subtitle": "Suis ton habitude de concentration.",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "goalProgress": "{} / {} pomodoros",
+    "goalMet": "Objectif du jour atteint !",
+    "goalLeft": "Encore {} pomodoros pour atteindre l'objectif",
+    "streak": "Série",
+    "bestStreak": "Meilleure série",
+    "days": {
+      "zero": "{} jour",
+      "one": "{} jour",
+      "other": "{} jours"
+    },
+    "focusTime": "Temps de concentration",
+    "last7": "7 derniers jours",
+    "allTime": "Total",
+    "pomodoros": "Pomodoros",
+    "byTask": "Par tâche",
+    "noTask": "Sans tâche",
+    "deletedTask": "Tâche supprimée",
+    "history": "Historique",
+    "emptyTitle": "Aucune session pour le moment",
+    "emptyBody": "Tes statistiques apparaîtront ici dès ta première session de concentration terminée.",
+    "durationHm": "{} h {} min",
+    "durationM": "{} min"
   }
 }

@@ -71,7 +71,10 @@ class TasksController extends Notifier<List<Task>> {
   /// selected, or the first unfinished task as a fallback. When the task reaches
   /// its estimate it is marked complete and the active selection is cleared so
   /// the next unfinished task takes over automatically (sequential flow).
-  void logPomodoro() {
+  ///
+  /// Returns the task as it was before crediting (null if there was none), so
+  /// the caller can record which task the session belonged to.
+  Task? logPomodoro() {
     final selectedId = ref.read(activeTaskIdProvider);
     var index = -1;
     if (selectedId != null) {
@@ -80,7 +83,7 @@ class TasksController extends Notifier<List<Task>> {
     if (index == -1) {
       index = state.indexWhere((t) => !t.isCompleted);
     }
-    if (index == -1) return;
+    if (index == -1) return null;
     final t = state[index];
     final done = t.completedPomodoros + 1;
     final isDone = done >= t.estimated;
@@ -90,25 +93,37 @@ class TasksController extends Notifier<List<Task>> {
     if (isDone) {
       ref.read(activeTaskIdProvider.notifier).clear();
     }
+    return t;
   }
 }
 
-final tasksProvider =
-    NotifierProvider<TasksController, List<Task>>(TasksController.new);
+final tasksProvider = NotifierProvider<TasksController, List<Task>>(
+  TasksController.new,
+);
 
 /// Holds the id of the task the timer is currently working on. Null means
 /// "fall back to the first unfinished task", which keeps the app crediting
 /// tasks top-to-bottom until the user explicitly picks one.
+///
+/// The choice is persisted, so the timer keeps working on the same task after
+/// the app is closed and reopened.
 class ActiveTaskController extends Notifier<String?> {
   @override
-  String? build() => null;
+  String? build() => ref.read(initialActiveTaskIdProvider);
 
-  void select(String id) => state = id;
-  void clear() => state = null;
+  void _set(String? id) {
+    if (state == id) return;
+    state = id;
+    ref.read(prefsServiceProvider).saveActiveTaskId(id);
+  }
+
+  void select(String id) => _set(id);
+  void clear() => _set(null);
 }
 
-final activeTaskIdProvider =
-    NotifierProvider<ActiveTaskController, String?>(ActiveTaskController.new);
+final activeTaskIdProvider = NotifierProvider<ActiveTaskController, String?>(
+  ActiveTaskController.new,
+);
 
 /// The task the timer credits and displays: the explicitly selected one while
 /// it is still unfinished, otherwise the first unfinished task in the list.

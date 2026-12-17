@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_bar_title.dart';
 import '../timer/timer_controller.dart';
 import 'task_model.dart';
 import 'tasks_controller.dart';
@@ -28,8 +29,7 @@ class TasksScreen extends ConsumerWidget {
     context.go('/timer');
   }
 
-  Future<void> _editTask(
-      BuildContext context, WidgetRef ref, Task task) async {
+  Future<void> _editTask(BuildContext context, WidgetRef ref, Task task) async {
     final result = await TaskEditorSheet.show(context, task: task);
     switch (result) {
       case TaskSaved(:final title, :final estimated):
@@ -51,22 +51,7 @@ class TasksScreen extends ConsumerWidget {
     final active = ref.watch(activeTaskProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: AppTheme.lg,
-        title: Row(
-          children: [
-            Icon(Icons.timer_outlined, color: scheme.primary),
-            const SizedBox(width: AppTheme.sm),
-            Text(
-              'appName'.tr(),
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: scheme.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-          ],
-        ),
-      ),
+      appBar: AppBar(titleSpacing: AppTheme.lg, title: const AppBarTitle()),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _addTask(context, ref),
         shape: RoundedRectangleBorder(
@@ -80,12 +65,18 @@ class TasksScreen extends ConsumerWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                  AppTheme.lg, AppTheme.sm, AppTheme.lg, AppTheme.lg),
+                AppTheme.lg,
+                AppTheme.sm,
+                AppTheme.lg,
+                AppTheme.lg,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('tasks.title'.tr(),
-                      style: Theme.of(context).textTheme.headlineLarge),
+                  Text(
+                    'tasks.title'.tr(),
+                    style: Theme.of(context).textTheme.headlineLarge,
+                  ),
                   const SizedBox(height: AppTheme.sm),
                   Row(
                     children: [
@@ -103,14 +94,14 @@ class TasksScreen extends ConsumerWidget {
                         ),
                       const SizedBox(width: AppTheme.sm),
                       Text(
-                        'tasks.pomodoroProgress'.tr(args: [
-                          '${timer.cyclePosition}',
-                          '${timer.longBreakInterval}',
-                        ]),
-                        style:
-                            Theme.of(context).textTheme.labelMedium?.copyWith(
-                                  color: scheme.onSurfaceVariant,
-                                ),
+                        'tasks.pomodoroProgress'.tr(
+                          args: [
+                            '${timer.cyclePosition}',
+                            '${timer.longBreakInterval}',
+                          ],
+                        ),
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(color: scheme.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -175,7 +166,11 @@ class _TaskTile extends StatelessWidget {
     final done = task.isCompleted;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-          AppTheme.lg, 0, AppTheme.lg, AppTheme.sm),
+        AppTheme.lg,
+        0,
+        AppTheme.lg,
+        AppTheme.sm,
+      ),
       child: Dismissible(
         key: ValueKey('dismiss_${task.id}'),
         direction: DismissDirection.endToStart,
@@ -220,9 +215,7 @@ class _TaskTile extends StatelessWidget {
                         children: [
                           Text(
                             task.title,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
+                            style: Theme.of(context).textTheme.bodyLarge
                                 ?.copyWith(
                                   fontWeight: FontWeight.w500,
                                   decoration: done
@@ -232,15 +225,16 @@ class _TaskTile extends StatelessWidget {
                           ),
                           Text(
                             done
-                                ? 'tasks.pomodoroCount'.tr(args: [
-                                    '${task.completedPomodoros}',
-                                    '${task.estimated}',
-                                  ])
-                                : 'tasks.estimated'
-                                    .tr(args: ['${task.estimated}']),
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium
+                                ? 'tasks.pomodoroCount'.tr(
+                                    args: [
+                                      '${task.completedPomodoros}',
+                                      '${task.estimated}',
+                                    ],
+                                  )
+                                : 'tasks.estimated'.tr(
+                                    args: ['${task.estimated}'],
+                                  ),
+                            style: Theme.of(context).textTheme.labelMedium
                                 ?.copyWith(color: scheme.onSurfaceVariant),
                           ),
                         ],
@@ -251,8 +245,10 @@ class _TaskTile extends StatelessWidget {
                     else
                       ReorderableDragStartListener(
                         index: index,
-                        child: Icon(Icons.drag_indicator,
-                            color: scheme.onSurfaceVariant),
+                        child: Icon(
+                          Icons.drag_indicator,
+                          color: scheme.onSurfaceVariant,
+                        ),
                       ),
                   ],
                 ),
@@ -280,16 +276,18 @@ class _EmptyState extends StatelessWidget {
               color: scheme.secondaryContainer.withValues(alpha: 0.4),
               borderRadius: BorderRadius.circular(28),
             ),
-            child: Icon(Icons.checklist,
-                size: 56, color: scheme.onSurfaceVariant),
+            child: Icon(
+              Icons.checklist,
+              size: 56,
+              color: scheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: AppTheme.md),
           Text(
             'tasks.emptyState'.tr(),
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(color: scheme.onSurfaceVariant),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],
       ),

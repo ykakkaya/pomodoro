@@ -16,5 +16,6 @@ class OnboardingController extends Notifier<bool> {
   }
 }
 
-final onboardingProvider =
-    NotifierProvider<OnboardingController, bool>(OnboardingController.new);
+final onboardingProvider = NotifierProvider<OnboardingController, bool>(
+  OnboardingController.new,
+);

@@ -10,8 +10,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 /// subscription on launch, caching) lives in the Pro controller; this class
 /// only talks to the platform billing API.
 class PurchaseService {
-  PurchaseService([InAppPurchase? iap])
-      : _iap = iap ?? InAppPurchase.instance;
+  PurchaseService([InAppPurchase? iap]) : _iap = iap ?? InAppPurchase.instance;
 
   final InAppPurchase _iap;
 

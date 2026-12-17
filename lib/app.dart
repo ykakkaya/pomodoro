@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:upgrader/upgrader.dart';
 
@@ -95,7 +95,14 @@ class _MomentumAppState extends ConsumerState<MomentumApp>
       theme: AppTheme.light(settings.accent),
       darkTheme: AppTheme.dark(settings.accent),
       themeMode: settings.darkMode ? ThemeMode.dark : ThemeMode.light,
-      localizationsDelegates: context.localizationDelegates,
+      // easy_localization still ships flutter_localizations' legacy Material
+      // delegates, whose types don't match material_ui's MaterialLocalizations.
+      // Add material_ui's own delegates so built-in Material strings (dialog
+      // buttons, tooltips, the upgrader prompt) follow the selected locale.
+      localizationsDelegates: [
+        ...context.localizationDelegates,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       // Layer the store-update prompt below MaterialApp so it can present its

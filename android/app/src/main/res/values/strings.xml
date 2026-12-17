@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_widget_label">Pomodoro countdown</string>
+    <string name="countdown_widget_description">Shows the running focus or break timer</string>
+    <string name="countdown_widget_preview_phase">Focus</string>
+    <string name="countdown_widget_preview_time" translatable="false">25:00</string>
+    <string name="countdown_widget_preview_status">Ready</string>
+</resources>

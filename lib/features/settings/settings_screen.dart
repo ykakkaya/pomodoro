@@ -1,12 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_accent.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_bar_title.dart';
 import '../pro/paywall_sheet.dart';
 import '../pro/pro_controller.dart';
 import 'settings_controller.dart';
+import 'widgets/focus_sound_picker.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -19,36 +21,26 @@ class SettingsScreen extends ConsumerWidget {
     final isPro = ref.watch(proProvider.select((s) => s.isPro));
 
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: AppTheme.lg,
-        title: Row(
-          children: [
-            Icon(Icons.timer_outlined, color: scheme.primary),
-            const SizedBox(width: AppTheme.sm),
-            Text(
-              'appName'.tr(),
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: scheme.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-          ],
-        ),
-      ),
+      appBar: AppBar(titleSpacing: AppTheme.lg, title: const AppBarTitle()),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
-              AppTheme.lg, AppTheme.sm, AppTheme.lg, AppTheme.xxl),
+            AppTheme.lg,
+            AppTheme.sm,
+            AppTheme.lg,
+            AppTheme.xxl,
+          ),
           children: [
-            Text('settings.title'.tr(),
-                style: Theme.of(context).textTheme.headlineLarge),
+            Text(
+              'settings.title'.tr(),
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
             const SizedBox(height: AppTheme.xs),
             Text(
               'settings.subtitle'.tr(),
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: scheme.onSurfaceVariant),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             const SizedBox(height: AppTheme.xl),
 
@@ -97,8 +89,9 @@ class SettingsScreen extends ConsumerWidget {
                       _StepperRow(
                         label: 'settings.longBreakInterval'.tr(),
                         value: settings.longBreakInterval,
-                        suffix: 'settings.sessions'
-                            .tr(args: ['${settings.longBreakInterval}']),
+                        suffix: 'settings.sessions'.tr(
+                          args: ['${settings.longBreakInterval}'],
+                        ),
                         min: 2,
                         max: 8,
                         onChanged: controller.setLongBreakInterval,
@@ -110,9 +103,70 @@ class SettingsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppTheme.xl),
 
+            // ---- Daily goal ----
+            _SectionHeader(
+              icon: Icons.flag_outlined,
+              title: 'settings.goal'.tr(),
+            ),
+            const SizedBox(height: AppTheme.md),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(AppTheme.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _StepperRow(
+                      label: 'settings.dailyGoal'.tr(),
+                      value: settings.dailyGoal,
+                      suffix: '',
+                      min: 1,
+                      max: 16,
+                      onChanged: controller.setDailyGoal,
+                    ),
+                    const SizedBox(height: AppTheme.xs),
+                    Text(
+                      'settings.dailyGoalDesc'.tr(),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: AppTheme.xl),
+
+            // ---- Focus sound ----
+            _SectionHeader(
+              icon: Icons.headphones_outlined,
+              title: 'settings.focusSound'.tr(),
+            ),
+            const SizedBox(height: AppTheme.md),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(AppTheme.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'settings.focusSoundDesc'.tr(),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: AppTheme.md),
+                    const FocusSoundPicker(),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: AppTheme.xl),
+
             // ---- Appearance ----
             _SectionHeader(
-                icon: Icons.palette_outlined, title: 'settings.appearance'.tr()),
+              icon: Icons.palette_outlined,
+              title: 'settings.appearance'.tr(),
+            ),
             const SizedBox(height: AppTheme.md),
             Card(
               child: Padding(
@@ -124,8 +178,10 @@ class SettingsScreen extends ConsumerWidget {
                       contentPadding: EdgeInsets.zero,
                       value: settings.darkMode,
                       onChanged: controller.setDarkMode,
-                      title: Text('settings.darkMode'.tr(),
-                          style: Theme.of(context).textTheme.bodyLarge),
+                      title: Text(
+                        'settings.darkMode'.tr(),
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
                       subtitle: Text('settings.darkModeDesc'.tr()),
                     ),
                     const Divider(height: AppTheme.lg),
@@ -133,17 +189,19 @@ class SettingsScreen extends ConsumerWidget {
                       contentPadding: EdgeInsets.zero,
                       value: settings.autoStart,
                       onChanged: controller.setAutoStart,
-                      title: Text('settings.autoStart'.tr(),
-                          style: Theme.of(context).textTheme.bodyLarge),
+                      title: Text(
+                        'settings.autoStart'.tr(),
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
                       subtitle: Text('settings.autoStartDesc'.tr()),
                     ),
                     const SizedBox(height: AppTheme.md),
                     Text(
                       'settings.accentColor'.tr(),
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                            letterSpacing: 1,
-                          ),
+                        color: scheme.onSurfaceVariant,
+                        letterSpacing: 1,
+                      ),
                     ),
                     const SizedBox(height: AppTheme.md),
                     Row(
@@ -167,7 +225,9 @@ class SettingsScreen extends ConsumerWidget {
 
             // ---- Language ----
             _SectionHeader(
-                icon: Icons.language, title: 'settings.language'.tr()),
+              icon: Icons.language,
+              title: 'settings.language'.tr(),
+            ),
             const SizedBox(height: AppTheme.md),
             Card(
               child: RadioGroup<Locale>(
@@ -229,8 +289,7 @@ class _ProPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(
-          horizontal: AppTheme.sm, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: AppTheme.sm, vertical: 2),
       decoration: BoxDecoration(
         color: scheme.primary.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(999),
@@ -243,10 +302,10 @@ class _ProPill extends StatelessWidget {
           Text(
             'pro.badge'.tr(),
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: scheme.primary,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1,
-                ),
+              color: scheme.primary,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1,
+            ),
           ),
         ],
       ),
@@ -274,10 +333,7 @@ class _LockableSection extends StatelessWidget {
     return Stack(
       children: [
         // Disable the real controls so drags/taps don't slip through.
-        Opacity(
-          opacity: 0.55,
-          child: AbsorbPointer(child: child),
-        ),
+        Opacity(opacity: 0.55, child: AbsorbPointer(child: child)),
         // Transparent tap layer that routes any interaction to the paywall.
         Positioned.fill(
           child: Material(
@@ -319,17 +375,18 @@ class _DurationSlider extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label,
-                style: Theme.of(context)
-                    .textTheme
-                    .labelLarge
-                    ?.copyWith(color: scheme.onSurfaceVariant)),
+            Text(
+              label,
+              style: Theme.of(
+                context,
+              ).textTheme.labelLarge?.copyWith(color: scheme.onSurfaceVariant),
+            ),
             Text(
               'settings.minutes'.tr(args: ['$value']),
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: color,
-                    fontWeight: FontWeight.bold,
-                  ),
+                color: color,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ],
         ),
@@ -383,9 +440,11 @@ class _StepperRow extends StatelessWidget {
         ),
         SizedBox(
           width: 36,
-          child: Text('$value',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleLarge),
+          child: Text(
+            '$value',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
         ),
         IconButton.filledTonal(
           onPressed: value < max ? () => onChanged(value + 1) : null,
@@ -418,9 +477,7 @@ class _AccentDot extends StatelessWidget {
         decoration: BoxDecoration(
           color: accent.color,
           shape: BoxShape.circle,
-          border: selected
-              ? Border.all(color: scheme.surface, width: 3)
-              : null,
+          border: selected ? Border.all(color: scheme.surface, width: 3) : null,
           boxShadow: selected
               ? [
                   BoxShadow(

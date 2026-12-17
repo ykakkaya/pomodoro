@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/settings/settings_screen.dart';
+import '../features/stats/stats_screen.dart';
 import '../features/tasks/tasks_screen.dart';
 import '../features/timer/timer_screen.dart';
 import 'scaffold_with_nav.dart';
@@ -11,7 +12,7 @@ import 'scaffold_with_nav.dart';
 /// navigator that go_router drives.
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
-/// Single app-wide [GoRouter]. The three tabs live in a
+/// Single app-wide [GoRouter]. The four tabs live in a
 /// [StatefulShellRoute.indexedStack] so each keeps its own navigation state.
 final appRouter = GoRouter(
   navigatorKey: rootNavigatorKey,
@@ -34,6 +35,14 @@ final appRouter = GoRouter(
             GoRoute(
               path: '/tasks',
               builder: (context, state) => const TasksScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/stats',
+              builder: (context, state) => const StatsScreen(),
             ),
           ],
         ),

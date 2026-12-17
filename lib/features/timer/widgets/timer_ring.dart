@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The circular countdown ring from the Stitch timer screen: a faint track with
 /// an accent-coloured progress arc that sweeps clockwise from the top, with the
@@ -43,15 +43,14 @@ class TimerRing extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  time,
-                  style: Theme.of(context).textTheme.displayLarge,
-                ),
+                Text(time, style: Theme.of(context).textTheme.displayLarge),
                 const SizedBox(height: 4),
                 Text(
                   caption.toUpperCase(),
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: alarmRinging ? scheme.error : scheme.onSurfaceVariant,
+                    color: alarmRinging
+                        ? scheme.error
+                        : scheme.onSurfaceVariant,
                     letterSpacing: 2,
                     fontWeight: FontWeight.w500,
                   ),

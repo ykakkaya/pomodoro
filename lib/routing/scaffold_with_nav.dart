@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
-/// Hosts the three top-level branches behind a Material 3 [NavigationBar].
+/// Hosts the four top-level branches behind a Material 3 [NavigationBar].
 /// State for each tab is preserved by [StatefulShellRoute.indexedStack].
 class ScaffoldWithNav extends StatelessWidget {
   const ScaffoldWithNav({super.key, required this.navigationShell});
@@ -30,6 +30,11 @@ class ScaffoldWithNav extends StatelessWidget {
             icon: const Icon(Icons.format_list_bulleted),
             selectedIcon: const Icon(Icons.format_list_bulleted),
             label: 'nav.tasks'.tr(),
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.insights_outlined),
+            selectedIcon: const Icon(Icons.insights),
+            label: 'nav.stats'.tr(),
           ),
           NavigationDestination(
             icon: const Icon(Icons.settings_outlined),

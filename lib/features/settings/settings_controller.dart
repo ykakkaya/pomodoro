@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
 import '../../core/theme/app_accent.dart';
+import 'focus_sound.dart';
 import 'settings_state.dart';
 
 /// Holds the user's settings and persists every change to disk.
@@ -28,7 +29,12 @@ class SettingsController extends Notifier<SettingsState> {
   void setDarkMode(bool v) => _update(state.copyWith(darkMode: v));
   void setAccent(AppAccent v) => _update(state.copyWith(accent: v));
   void setAutoStart(bool v) => _update(state.copyWith(autoStart: v));
+  void setDailyGoal(int v) => _update(state.copyWith(dailyGoal: v));
+  void setFocusSound(FocusSound v) => _update(state.copyWith(focusSound: v));
+  void setFocusSoundVolume(double v) =>
+      _update(state.copyWith(focusSoundVolume: v.clamp(0.0, 1.0)));
 }
 
-final settingsProvider =
-    NotifierProvider<SettingsController, SettingsState>(SettingsController.new);
+final settingsProvider = NotifierProvider<SettingsController, SettingsState>(
+  SettingsController.new,
+);

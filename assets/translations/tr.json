@@ -14,7 +14,8 @@
   "nav": {
     "timer": "Zamanlayıcı",
     "tasks": "Görevler",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "stats": "İstatistik"
   },
   "phase": {
     "focus": "Odak",
@@ -73,7 +74,13 @@
     "language": "Dil",
     "languageDesc": "Uygulama dilini seç",
     "autoStart": "Otomatik Başlat",
-    "autoStartDesc": "Sonraki oturumu otomatik başlat"
+    "autoStartDesc": "Sonraki oturumu otomatik başlat",
+    "goal": "Hedef",
+    "dailyGoal": "Günlük Hedef",
+    "dailyGoalDesc": "Serini sürdürmek için günde kaç pomodoro",
+    "focusSound": "Odak Sesi",
+    "focusSoundDesc": "Odak sırasında çalar, ekran kilitliyken de devam eder",
+    "volume": "Ses seviyesi"
   },
   "tasks": {
     "title": "Bugünün Odağı",
@@ -114,5 +121,44 @@
     "en": "İngilizce",
     "de": "Almanca",
     "fr": "Fransızca"
+  },
+  "live": {
+    "ready": "Hazır",
+    "paused": "Duraklatıldı"
+  },
+  "sound": {
+    "none": "Kapalı",
+    "white": "Beyaz gürültü",
+    "pink": "Pembe gürültü",
+    "brown": "Kahverengi gürültü",
+    "waves": "Dalgalar"
+  },
+  "stats": {
+    "title": "İstatistikler",
+    "subtitle": "Odaklanma alışkanlığını takip et.",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "goalProgress": "{} / {} pomodoro",
+    "goalMet": "Bugünün hedefi tamam!",
+    "goalLeft": "Hedefe {} pomodoro kaldı",
+    "streak": "Seri",
+    "bestStreak": "En iyi seri",
+    "days": {
+      "zero": "{} gün",
+      "one": "{} gün",
+      "other": "{} gün"
+    },
+    "focusTime": "Odak süresi",
+    "last7": "Son 7 gün",
+    "allTime": "Tüm zamanlar",
+    "pomodoros": "Pomodoro",
+    "byTask": "Görevlere Göre",
+    "noTask": "Görevsiz",
+    "deletedTask": "Silinmiş görev",
+    "history": "Geçmiş",
+    "emptyTitle": "Henüz kayıt yok",
+    "emptyBody": "İlk odak oturumunu tamamladığında istatistiklerin burada görünecek.",
+    "durationHm": "{} sa {} dk",
+    "durationM": "{} dk"
   }
 }

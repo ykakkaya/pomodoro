@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/settings/settings_state.dart';
+import '../features/stats/focus_session.dart';
 import '../features/tasks/task_model.dart';
 import 'services/prefs_service.dart';
 import 'services/purchase_service.dart';
@@ -14,7 +15,8 @@ final prefsServiceProvider = Provider<PrefsService>(
 /// Settings loaded from disk before the app starts. Overridden in `main()` so
 /// the UI can render its initial state synchronously (no loading flicker).
 final initialSettingsProvider = Provider<SettingsState>(
-  (ref) => throw UnimplementedError('initialSettingsProvider must be overridden'),
+  (ref) =>
+      throw UnimplementedError('initialSettingsProvider must be overridden'),
 );
 
 /// Tasks loaded from disk before the app starts. Overridden in `main()`.
@@ -37,6 +39,22 @@ final initialProProvider = Provider<bool>(
 /// Whether onboarding was already completed (or skipped), read from disk
 /// before the app starts. Overridden in `main()`.
 final initialOnboardingCompleteProvider = Provider<bool>(
+  (ref) => throw UnimplementedError(
+    'initialOnboardingCompleteProvider must be overridden',
+  ),
+);
+
+/// The task picked for the timer on a previous run, read from disk before the
+/// app starts. Overridden in `main()`.
+final initialActiveTaskIdProvider = Provider<String?>(
+  (ref) => throw UnimplementedError(
+    'initialActiveTaskIdProvider must be overridden',
+  ),
+);
+
+/// The focus-session log read from disk before the app starts. Overridden in
+/// `main()`.
+final initialSessionsProvider = Provider<List<FocusSession>>(
   (ref) =>
-      throw UnimplementedError('initialOnboardingCompleteProvider must be overridden'),
+      throw UnimplementedError('initialSessionsProvider must be overridden'),
 );

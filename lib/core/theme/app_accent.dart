@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Selectable accent colors shown in the Settings "Accent color" picker.
 /// The first value (deep purple) is the Momentum default from the Stitch design.

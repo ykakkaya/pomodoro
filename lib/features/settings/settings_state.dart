@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../core/theme/app_accent.dart';
+import 'focus_sound.dart';
 
 /// Immutable snapshot of all user-configurable timer + appearance settings.
 @immutable
@@ -13,6 +14,9 @@ class SettingsState {
     this.darkMode = true,
     this.accent = AppAccent.purple,
     this.autoStart = false,
+    this.dailyGoal = 4,
+    this.focusSound = FocusSound.none,
+    this.focusSoundVolume = 0.5,
   });
 
   final int focusMinutes;
@@ -26,6 +30,15 @@ class SettingsState {
   final AppAccent accent;
   final bool autoStart;
 
+  /// Pomodoros per day that count toward the streak.
+  final int dailyGoal;
+
+  /// Ambient sound looped while a focus session runs.
+  final FocusSound focusSound;
+
+  /// 0.0 – 1.0.
+  final double focusSoundVolume;
+
   SettingsState copyWith({
     int? focusMinutes,
     int? shortBreakMinutes,
@@ -34,6 +47,9 @@ class SettingsState {
     bool? darkMode,
     AppAccent? accent,
     bool? autoStart,
+    int? dailyGoal,
+    FocusSound? focusSound,
+    double? focusSoundVolume,
   }) {
     return SettingsState(
       focusMinutes: focusMinutes ?? this.focusMinutes,
@@ -43,6 +59,9 @@ class SettingsState {
       darkMode: darkMode ?? this.darkMode,
       accent: accent ?? this.accent,
       autoStart: autoStart ?? this.autoStart,
+      dailyGoal: dailyGoal ?? this.dailyGoal,
+      focusSound: focusSound ?? this.focusSound,
+      focusSoundVolume: focusSoundVolume ?? this.focusSoundVolume,
     );
   }
 }

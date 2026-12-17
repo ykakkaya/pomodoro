@@ -15,7 +15,8 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.ykakkaya.novapomodoro"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23+ requires compileSdk 37 (Flutter defaults to 36).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

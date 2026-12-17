@@ -5,9 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/services/alarm_service.dart';
+import '../../core/services/ambient_sound_service.dart';
+import '../../core/services/live_countdown_service.dart';
 import '../../core/services/notification_service.dart';
 import '../settings/settings_controller.dart';
 import '../settings/settings_state.dart';
+import '../stats/focus_session.dart';
+import '../stats/stats_controller.dart';
 import '../tasks/tasks_controller.dart';
 import 'timer_state.dart';
 
@@ -15,7 +19,9 @@ import 'timer_state.dart';
 ///
 /// Durations come from [settingsProvider]; when the user changes a duration
 /// while the timer is idle, the current phase is re-synced. Finishing a focus
-/// session logs a pomodoro against the active task.
+/// session logs a pomodoro against the active task and records it in the
+/// statistics log. State changes are mirrored to the ambient focus sound and
+/// to the native countdown surfaces (Live Activity / home-screen widget).
 class TimerController extends Notifier<TimerState> {
   /// How long after a phase ended returning to the app still counts as
   /// "arriving at the alarm", and so still rings in-app.
@@ -55,7 +61,29 @@ class TimerController extends Notifier<TimerState> {
       }
     });
 
+    // Sound choice or volume changed in Settings: apply it to a running
+    // session right away.
+    ref.listen<SettingsState>(settingsProvider, (prev, next) {
+      if (prev?.focusSound != next.focusSound ||
+          prev?.focusSoundVolume != next.focusSoundVolume) {
+        _syncAmbient(force: true);
+      }
+      if (prev?.accent != next.accent) _publishLive();
+    });
+
+    // Keep the Live Activity / widget in step with the timer and the task it
+    // works on. Only meaningful changes are sent, never the per-second ticks.
+    listenSelf((_, _) {
+      _syncAmbient();
+      _publishLive();
+    });
+    ref.listen(activeTaskProvider, (_, _) => _publishLive());
+
     ref.onDispose(() => _ticker?.cancel());
+
+    // Replace whatever the widget / Live Activity still shows from a previous
+    // run once the initial state below is in place.
+    Future.microtask(_publishLive);
 
     final total = _durationFor(TimerPhase.focus, settings);
     return TimerState(
@@ -65,6 +93,91 @@ class TimerController extends Notifier<TimerState> {
       isRunning: false,
       completedFocusSessions: 0,
       longBreakInterval: settings.longBreakInterval,
+    );
+  }
+
+  /// Ambient sound plays exactly while a focus phase runs.
+  bool? _ambientOn;
+
+  void _syncAmbient({bool force = false}) {
+    final settings = ref.read(settingsProvider);
+    final on = state.phase == TimerPhase.focus && state.isRunning;
+    if (!force && on == _ambientOn) return;
+    _ambientOn = on;
+    final ambient = ref.read(ambientSoundServiceProvider);
+    if (on) {
+      unawaited(
+        ambient.play(
+          settings.focusSound,
+          volume: settings.focusSoundVolume,
+          until:
+              _endsAt ?? DateTime.now().add(Duration(seconds: state.timeLeft)),
+        ),
+      );
+    } else {
+      unawaited(ambient.stop());
+    }
+  }
+
+  /// Plays a short sample of the chosen sound from Settings — unless a focus
+  /// session is running, in which case the live sound already reflects it.
+  void previewFocusSound() {
+    if (state.phase == TimerPhase.focus && state.isRunning) return;
+    final settings = ref.read(settingsProvider);
+    unawaited(
+      ref
+          .read(ambientSoundServiceProvider)
+          .preview(settings.focusSound, volume: settings.focusSoundVolume),
+    );
+  }
+
+  String? _lastLiveSignature;
+
+  void _publishLive() {
+    final running = state.isRunning;
+    final task = state.phase == TimerPhase.focus
+        ? ref.read(activeTaskProvider)?.title
+        : null;
+    // While running the end time fully describes the countdown; while paused
+    // or idle the frozen remaining time does.
+    final accent = ref.read(settingsProvider).accent.value;
+    final signature = [
+      accent,
+      state.phase.name,
+      running,
+      if (!running) state.timeLeft,
+      state.totalSeconds,
+      task,
+      state.isAlarmRinging,
+    ].join('|');
+    if (signature == _lastLiveSignature) return;
+    _lastLiveSignature = signature;
+
+    final fresh = state.timeLeft == state.totalSeconds;
+    unawaited(
+      ref
+          .read(liveCountdownServiceProvider)
+          .update(
+            LiveCountdown(
+              phase: state.phase.name,
+              phaseLabel: _phaseTitle(state.phase),
+              statusLabel: (fresh ? 'live.ready' : 'live.paused').tr(),
+              finishedLabel:
+                  (state.phase == TimerPhase.focus
+                          ? 'notif.focusDone.title'
+                          : 'notif.breakDone.title')
+                      .tr(),
+              taskTitle: task,
+              running: running,
+              endsAt: running
+                  ? _endsAt ??
+                        DateTime.now().add(Duration(seconds: state.timeLeft))
+                  : null,
+              remainingSeconds: state.timeLeft,
+              totalSeconds: state.totalSeconds,
+              accentArgb: accent,
+            ),
+          ),
     );
   }
 
@@ -146,8 +259,15 @@ class TimerController extends Notifier<TimerState> {
     // Re-submit the same notification id as a safeguard. The alarm is already
     // registered in [start], which is what makes an immediate screen lock safe.
     _scheduleEndAlarm(end);
+    final task = state.phase == TimerPhase.focus
+        ? ref.read(activeTaskProvider)?.title
+        : null;
     unawaited(
-      notifications.showCountdown(end: end, title: _phaseTitle(state.phase)),
+      notifications.showCountdown(
+        end: end,
+        title: _phaseTitle(state.phase),
+        body: task,
+      ),
     );
   }
 
@@ -192,14 +312,14 @@ class TimerController extends Notifier<TimerState> {
       // is coming back right as it ended, so the cue is never lost if the
       // system suppressed the notification (permission revoked, OEM battery
       // manager, Do Not Disturb). Returning long after the fact stays silent.
-      final endedAgo = DateTime.now().difference(_endsAt ?? DateTime.now());
-      final justEnded = endedAgo < _lateAlarmWindow;
+      final endedAt = _endsAt ?? DateTime.now();
+      final justEnded = DateTime.now().difference(endedAt) < _lateAlarmWindow;
       _endsAt = null;
       if (justEnded) {
         HapticFeedback.mediumImpact();
         ref.read(alarmServiceProvider).play(onAutoStop: _clearAlarmRinging);
       }
-      _transition(credited: true, alarmRinging: justEnded);
+      _transition(credited: true, alarmRinging: justEnded, endedAt: endedAt);
     } else {
       state = state.copyWith(timeLeft: _remaining());
       _ticker?.cancel();
@@ -218,7 +338,7 @@ class TimerController extends Notifier<TimerState> {
       unawaited(notifications.cancelCountdown());
       HapticFeedback.mediumImpact();
       ref.read(alarmServiceProvider).play(onAutoStop: _clearAlarmRinging);
-      _transition(credited: true, alarmRinging: true);
+      _transition(credited: true, alarmRinging: true, endedAt: DateTime.now());
     } else if (remaining != state.timeLeft) {
       state = state.copyWith(timeLeft: remaining);
     }
@@ -239,7 +359,14 @@ class TimerController extends Notifier<TimerState> {
     }
   }
 
-  void _transition({required bool credited, bool alarmRinging = false}) {
+  /// Moves to the next phase. [endedAt] is when a credited focus session
+  /// actually finished — possibly well in the past when it ended while the app
+  /// was backgrounded — and decides which day it counts toward.
+  void _transition({
+    required bool credited,
+    bool alarmRinging = false,
+    DateTime? endedAt,
+  }) {
     final settings = ref.read(settingsProvider);
     var completed = state.completedFocusSessions;
     TimerPhase next;
@@ -247,7 +374,17 @@ class TimerController extends Notifier<TimerState> {
     if (state.phase == TimerPhase.focus) {
       if (credited) {
         completed += 1;
-        ref.read(tasksProvider.notifier).logPomodoro();
+        final task = ref.read(tasksProvider.notifier).logPomodoro();
+        ref
+            .read(statsProvider.notifier)
+            .record(
+              FocusSession(
+                endedAt: endedAt ?? DateTime.now(),
+                durationSeconds: state.totalSeconds,
+                taskId: task?.id,
+                taskTitle: task?.title,
+              ),
+            );
       }
       final interval = settings.longBreakInterval;
       final isLong = credited && interval > 0 && completed % interval == 0;
@@ -257,6 +394,11 @@ class TimerController extends Notifier<TimerState> {
     }
 
     final total = _durationFor(next, settings);
+    // Set before publishing the new state so the ambient sound and the live
+    // countdown read the real end time.
+    _endsAt = settings.autoStart
+        ? DateTime.now().add(Duration(seconds: total))
+        : null;
     state = TimerState(
       phase: next,
       timeLeft: total,
@@ -268,11 +410,8 @@ class TimerController extends Notifier<TimerState> {
     );
 
     if (settings.autoStart) {
-      _endsAt = DateTime.now().add(Duration(seconds: total));
       _scheduleEndAlarm(_endsAt!);
       _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
-    } else {
-      _endsAt = null;
     }
   }
 }

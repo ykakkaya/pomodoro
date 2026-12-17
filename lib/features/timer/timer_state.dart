@@ -39,9 +39,8 @@ class TimerState {
       totalSeconds == 0 ? 0 : (totalSeconds - timeLeft) / totalSeconds;
 
   /// How many focus sessions are done within the current long-break cycle.
-  int get cyclePosition => longBreakInterval == 0
-      ? 0
-      : completedFocusSessions % longBreakInterval;
+  int get cyclePosition =>
+      longBreakInterval == 0 ? 0 : completedFocusSessions % longBreakInterval;
 
   String get formatted {
     final m = (timeLeft ~/ 60).toString().padLeft(2, '0');

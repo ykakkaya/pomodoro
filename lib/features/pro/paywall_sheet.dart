@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
@@ -38,8 +38,8 @@ class _PaywallSheet extends ConsumerWidget {
     final buyLabel = pro.purchasePending
         ? 'pro.buyLoading'.tr()
         : (pro.price != null
-            ? 'pro.buy'.tr(args: [pro.price!])
-            : 'pro.cta'.tr());
+              ? 'pro.buy'.tr(args: [pro.price!])
+              : 'pro.cta'.tr());
 
     final canBuy =
         pro.storeAvailable && pro.product != null && !pro.purchasePending;
@@ -47,7 +47,11 @@ class _PaywallSheet extends ConsumerWidget {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
-            AppTheme.lg, AppTheme.sm, AppTheme.lg, AppTheme.lg),
+          AppTheme.lg,
+          AppTheme.sm,
+          AppTheme.lg,
+          AppTheme.lg,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -55,7 +59,9 @@ class _PaywallSheet extends ConsumerWidget {
             Center(
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: AppTheme.md, vertical: AppTheme.xs),
+                  horizontal: AppTheme.md,
+                  vertical: AppTheme.xs,
+                ),
                 decoration: BoxDecoration(
                   color: scheme.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(999),
@@ -63,10 +69,10 @@ class _PaywallSheet extends ConsumerWidget {
                 child: Text(
                   'pro.badge'.tr(),
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: scheme.primary,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
-                      ),
+                    color: scheme.primary,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.5,
+                  ),
                 ),
               ),
             ),
@@ -80,10 +86,9 @@ class _PaywallSheet extends ConsumerWidget {
             Text(
               'pro.tagline'.tr(),
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: scheme.onSurfaceVariant),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             const SizedBox(height: AppTheme.xl),
             _Feature(text: 'pro.feature1'.tr()),
@@ -96,10 +101,9 @@ class _PaywallSheet extends ConsumerWidget {
                 child: Text(
                   'pro.unavailable'.tr(),
                   textAlign: TextAlign.center,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: scheme.error),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: scheme.error),
                 ),
               ),
             FilledButton(
@@ -124,9 +128,9 @@ class _PaywallSheet extends ConsumerWidget {
             Text(
               'pro.legal'.tr(),
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
           ],
         ),

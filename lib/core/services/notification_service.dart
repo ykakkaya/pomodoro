@@ -275,10 +275,16 @@ class NotificationService {
   /// live-ticking countdown to [end] using Android's native chronometer —
   /// the OS renders and updates the remaining time itself, no periodic Dart
   /// code needs to run in the background. iOS has no equivalent primitive for
-  /// a self-updating notification, so this is a no-op there.
+  /// a self-updating notification, so this is a no-op there (the Live
+  /// Activity covers it instead).
+  ///
+  /// On Android 16+ the notification is promoted to a "Live Update", which
+  /// pins the ticking countdown as a chip in the status bar and gives it a
+  /// prominent spot on the lock screen. Older versions show it as before.
   Future<void> showCountdown({
     required DateTime end,
     required String title,
+    String? body,
   }) async {
     if (!_ready) return;
     if (_android == null) return;
@@ -300,6 +306,7 @@ class NotificationService {
         playSound: false,
         enableVibration: false,
         category: AndroidNotificationCategory.progress,
+        requestPromotedOngoing: true,
       ),
     );
 
@@ -307,7 +314,7 @@ class NotificationService {
       await _plugin.show(
         id: _countdownId,
         title: title,
-        body: null,
+        body: body,
         notificationDetails: details,
       );
     } catch (error) {

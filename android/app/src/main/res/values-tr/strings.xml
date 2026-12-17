@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_widget_label">Pomodoro geri sayımı</string>
+    <string name="countdown_widget_description">Çalışan odak veya mola süresini gösterir</string>
+    <string name="countdown_widget_preview_phase">Odak</string>
+    <string name="countdown_widget_preview_status">Hazır</string>
+</resources>

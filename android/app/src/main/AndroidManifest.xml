@@ -16,6 +16,12 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Required on Android 14+ to present the alarm as a full-screen intent -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- Android 16+: lets the backgrounded countdown be promoted to a "Live
+         Update" (status-bar chip + prominent lock-screen card). -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Keeps the CPU awake while the ambient focus sound plays with the screen
+         off, so it stops exactly when the focus phase ends. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
         android:label="Nova Pomodoro"
@@ -50,6 +56,20 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+        <!-- Home-screen countdown widget, fed by the app over the
+             nova/live_countdown method channel. -->
+        <receiver
+            android:name=".CountdownWidgetProvider"
+            android:exported="false"
+            android:label="@string/countdown_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/countdown_widget_info" />
+        </receiver>
 
         <!-- flutter_local_notifications: deliver scheduled notifications and
              restore them after reboot. -->

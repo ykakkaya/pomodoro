@@ -5,13 +5,13 @@ import 'package:pomodoro/features/timer/timer_state.dart';
 void main() {
   group('TimerState', () {
     TimerState make({int timeLeft = 1500, int total = 1500}) => TimerState(
-          phase: TimerPhase.focus,
-          timeLeft: timeLeft,
-          totalSeconds: total,
-          isRunning: false,
-          completedFocusSessions: 0,
-          longBreakInterval: 4,
-        );
+      phase: TimerPhase.focus,
+      timeLeft: timeLeft,
+      totalSeconds: total,
+      isRunning: false,
+      completedFocusSessions: 0,
+      longBreakInterval: 4,
+    );
 
     test('formats remaining time as mm:ss', () {
       expect(make(timeLeft: 1500).formatted, '25:00');

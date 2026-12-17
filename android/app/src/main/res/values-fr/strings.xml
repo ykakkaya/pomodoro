@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_widget_label">Compte à rebours Pomodoro</string>
+    <string name="countdown_widget_description">Affiche le minuteur de concentration ou de pause en cours</string>
+    <string name="countdown_widget_preview_phase">Concentration</string>
+    <string name="countdown_widget_preview_status">Prêt</string>
+</resources>
